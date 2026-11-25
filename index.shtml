@@ -23,9 +23,20 @@
             <a href="https://civicpunks.com/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:underline-offset-4">Civic Punks</a> ·
             <a href="https://www.thinkdigitalpartners.com/data-bites/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:underline-offset-4">Data Bites</a> (2 Dec) ·
             <a href="https://www.nationalstrategy.uk/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:underline-offset-4">The National Strategy Project</a> ·
-            <a href="https://www.odcamp.uk/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:underline-offset-4">Open Data Camp</a> (21-22 Nov) ·
             <a href="https://www.ukgovcamp.com/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:underline-offset-4">UKGovCamp</a> (16 Jan)
           </span>
+        </section>
+      </section>
+
+      <!-- Notices: survey + Constitution Group request (added Nov 2026; remove once out of date) -->
+      <section class="md:col-span-2">
+        <section class="p-3 rounded-lg tg-bg-cell text-base space-y-2">
+          <p>
+            <span class="font-bold">We'd love your feedback!</span> Please <a href="https://forms.gle/EV13pWuAjrZJKRWd6" target="_blank" rel="noopener" class="underline underline-offset-2 hover:underline-offset-4">fill in our short survey</a> to tell us what's working, what isn't and what you'd like next. It takes about five minutes and every question is optional.
+          </p>
+          <p>
+            <span class="font-bold">Can you help?</span> We'd like to speak to anyone in the Cabinet Office Constitution Group. If you can put us in touch with someone there, please <a href="mailto:transformgovtalks@gmail.com" class="underline underline-offset-2 hover:underline-offset-4">email us</a>.
+          </p>
         </section>
       </section>
 
@@ -59,24 +70,21 @@
       <aside class="h-full flex flex-col gap-2">
         <!-- Let the top card take remaining space -->
         <section class="p-4 space-y-2 rounded-lg tg-bg-cell flex-1 min-h-0 flex flex-col justify-evenly">
-          <h2 class="text-xl font-bold">Our November London event!</h2>
+          <h2 class="text-xl font-bold">Our December London event!</h2>
           <p class="mt-2">
-            Join us on <span class="font-bold">25th November</span> at <span class="font-bold">6pm</span> for presentations, hosted by <span class="font-bold">Gavin Freeguard</span>, Director, State of the Future.
+            Join us on <span class="font-bold">9th December</span> at <span class="font-bold">6pm</span> for presentations, hosted by <span class="font-bold">Gavin Freeguard</span>, Director, State of the Future.
           </p>
           <p class="mt-2">
-            <span class="font-bold">Peter Thomas</span>, Director of civilservicereformuk.com, on 'What 15 years of GDS tell us about successful reform' (with Daniel Thomas)
+            <span class="font-bold">Nick Dean</span>, Joint Head of the Civil Service Policy Profession Unit, on 'Policy making and AI: thinking about the future'
           </p>
           <p class="mt-2">
-            <span class="font-bold">Tom Wynne-Morgan</span>, Deputy Director, CustomerFirst, GDS, and <span class="font-bold">Jack Strachan</span>, Senior Service Designer, CustomerFirst, GDS, on ‘Transforming Gov: from digital transactions to digital decisions’
-          </p>
-          <p class="mt-2">
-            <span class="font-bold">Beatriz Brown</span>, Attorney General’s Office, on Public Engagement on the Rule of Law
+            <span class="font-bold">Camilla Pallesen</span>, Head of Consultation and Public Participation, Cabinet Office, on 'Shifting government from "box-ticking consultations" to participatory policymaking'
           </p>
           <p class="mt-2">
             The event will be streamed <a href="https://meet.google.com/uxj-ckeb-vpr" target="_blank" rel="noopener" class="underline">here</a>, followed by pizza, drinks and an opportunity to meet fellow government transformers.
           </p>
           <a
-            href="https://luma.com/8oaszd9g"
+            href="https://luma.com/4pwpi726"
             target="_blank"
             rel="noopener"
             class="inline-flex items-center gap-2 rounded-md tg-bg-ourgreen px-4 py-2 text-white
@@ -91,7 +99,7 @@
         <section class="p-4 rounded-lg tg-bg-cell">
           <h2 class="text-xl font-bold">Watch our latest video</h2>
           <div class="mt-2 w-full aspect-video">
-            <iframe class="w-full h-full" src="https://www.youtube.com/embed/X8LxpuHTnD4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/Lm0k1kYRJ7M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
         </section>
       </aside>

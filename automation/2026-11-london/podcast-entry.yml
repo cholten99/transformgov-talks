@@ -1,0 +1,18 @@
+# Goes at the top of episodes: in /var/www/podcast-host/data/534749-transformgov-talks.yml
+# Fill in link, enclosure_length, duration once the video/MP3 exist.
+- title: 'TransformGov Talks: November 2026'
+  pub_date: Wed, 25 Nov 2026 18:00:00 +0000
+  guid: a12a5049-53e7-4172-b324-347d7b6126d9
+  link: https://www.youtube.com/watch?v=Lm0k1kYRJ7M
+  description: '<p>Peter Thomas, Director of civilservicereformuk.com, on ''What 15 years of GDS tell us about successful reform''.</p> <p>Beatriz Brown, Attorney General''s Office, on public engagement on the rule of law.</p> <p>Tom Wynne-Morgan, Deputy Director, CustomerFirst, GDS, and Jack Strachan, Senior Service Designer, CustomerFirst, GDS, on ''Transforming Gov: from digital transactions to digital decisions''.</p> <p>Tell us what you think of TransformGov Talks: <a href="https://forms.gle/EV13pWuAjrZJKRWd6">fill in our survey</a>.</p>'
+  content_encoded: '<p>Peter Thomas, Director of civilservicereformuk.com, on ''What 15 years of GDS tell us about successful reform''.</p> <p>Beatriz Brown, Attorney General''s Office, on public engagement on the rule of law.</p> <p>Tom Wynne-Morgan, Deputy Director, CustomerFirst, GDS, and Jack Strachan, Senior Service Designer, CustomerFirst, GDS, on ''Transforming Gov: from digital transactions to digital decisions''.</p> <p>Tell us what you think of TransformGov Talks: <a href="https://forms.gle/EV13pWuAjrZJKRWd6">fill in our survey</a>.</p>'
+  enclosure_url: https://podcast-feed.transformgov.org.uk/audio/transformgov-talks/TGT_November_2026.mp3
+  enclosure_length: 68296179
+  enclosure_type: audio/mpeg
+  duration: '01:21:18'
+  explicit: 'false'
+  season: null
+  episode: null
+  episode_type: full
+  author: TransformGov Talks
+  image: null

@@ -1,0 +1,10 @@
+# Goes at the top of events: in previous_events.yml, then rebuild with build_previous.py
+- month: 'November 2026'
+  items:
+  - 'Peter Thomas, Director of civilservicereformuk.com, on ''What 15 years of GDS tell us about successful reform''.'
+  - 'Beatriz Brown, Attorney General''s Office, on public engagement on the rule of law.'
+  - 'Tom Wynne-Morgan, Deputy Director, CustomerFirst, GDS, and Jack Strachan, Senior Service Designer, CustomerFirst, GDS, on ''Transforming Gov: from digital transactions to digital decisions''.'
+  links:
+    youtube: https://youtu.be/Lm0k1kYRJ7M
+    spotify: TODO
+    apple podcasts: TODO

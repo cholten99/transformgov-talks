@@ -26,48 +26,54 @@ SECRETS_DIR = Path("/home/dave/secrets")
 AUTOMATION_DIR = Path(__file__).parent
 
 EVENT = {
-    "location": "Yolk Recruitment in Cardiff",
+    "location": "the Ministry of Justice",
     "when": "this evening",  # match when the thread actually goes out
-    "blog_url": "https://medium.com/@transformgovtalks/transformgov-talks-cymru-our-november-2026-cardiff-event-6a61a15aaf63",
-    "youtube_url": "https://youtu.be/X8LxpuHTnD4",
-    "youtube_title": "TGT Cymru: TransformGov Talks x Transform Wales November 2026",
-    "youtube_thumb_url": "https://i.ytimg.com/vi/X8LxpuHTnD4/hqdefault.jpg",
-    "spotify_url": "https://open.spotify.com/episode/5eHaDHBmQUGPabZk0DeLDL",
-    "apple_url": "https://podcasts.apple.com/gb/podcast/transformgov-talks-cymru-november-2026/id1776623246?i=1000802785504",
+    "blog_url": "TODO",
+    "youtube_url": "https://youtu.be/Lm0k1kYRJ7M",
+    "youtube_title": "TransformGov Talks: November 2026",
+    "youtube_thumb_url": "https://i.ytimg.com/vi/Lm0k1kYRJ7M/hqdefault.jpg",
+    "spotify_url": "TODO",
+    "apple_url": "TODO",
     # In running order (check the Gemini notes).
-    # "quote_topic": False for a description rather than a talk title
+    # "quote_topic": False for a description rather than a talk title;
+    # optional "lead_in" replaces "Our first speaker was" etc.
     "speakers": [
         {
-            "name": "Rachel Meese",
-            "org": "Digital Health and Care Wales",
-            "topic": "building a user-centred design team in the Welsh public sector",
-            "quote_topic": False,
-            "photo": AUTOMATION_DIR.parent / "images" / "2026-11-rachel-meese.jpg",
+            "name": "Peter Thomas",
+            "org": "Director of civilservicereformuk.com",
+            "topic": "What 15 years of GDS tell us about successful reform",
+            "photo": AUTOMATION_DIR.parent / "images" / "2026-11-peter-thomas.jpg",
         },
         {
-            "name": "Andy Regan",
-            "org": "Nesta Cymru",
-            "topic": "why government should test and learn rather than rely on big up-front plans",
+            "name": "Beatriz Brown",
+            "org": "Attorney General's Office",
+            "topic": "public engagement on the rule of law",
             "quote_topic": False,
-            "photo": AUTOMATION_DIR.parent / "images" / "2026-11-andy-regan.jpg",
+            "photo": AUTOMATION_DIR.parent / "images" / "2026-11-beatriz-brown.jpg",
         },
         {
-            "name": "Omar Idris",
-            "org": "Perago",
-            "topic": "how a test-and-learn approach helps teams find what works, with less risk",
-            "quote_topic": False,
-            "photo": AUTOMATION_DIR.parent / "images" / "2026-11-omar-idris.jpg",
+            "name": "Tom Wynne-Morgan and Jack Strachan",
+            "org": "CustomerFirst, Government Digital Service",
+            "topic": "Transforming Gov: from digital transactions to digital decisions",
+            "photo": AUTOMATION_DIR.parent / "images" / "2026-11-tom-wynne-morgan-jack-strachan.jpg",
+        },
+    ],
+    # Optional posts just before the final one: text, then a link, then text.
+    "extra_posts": [
+        {
+            "text": "We'd love your feedback! Our short survey takes about five minutes and every question is optional. ",
+            "link_text": "Fill it in here", "url": "https://forms.gle/EV13pWuAjrZJKRWd6", "after": ".",
+        },
+        {
+            "text": "We'd also like to speak to anyone in the Cabinet Office Constitution Group. If you can put us in touch with someone there, please email us at ",
+            "link_text": "transformgovtalks@gmail.com", "url": "mailto:transformgovtalks@gmail.com", "after": ".",
         },
     ],
     # Final post. "intro" heads it; each event gets a "Register now!" link.
     "upcoming_intro": "Our next events:",
     "upcoming_events": [
         {
-            "text": "25 November, MoJ, London: Peter Thomas; Tom Wynne-Morgan and Jack Strachan (GDS); Beatriz Brown (Attorney General's Office).",
-            "luma_url": "https://luma.com/8oaszd9g",
-        },
-        {
-            "text": "9 December, MoJ, London: speakers to be announced soon.",
+            "text": "9 December, MoJ, London: Nick Dean (Civil Service Policy Profession Unit) and Camilla Pallesen (Cabinet Office).",
             "luma_url": "https://luma.com/4pwpi726",
         },
         {
@@ -119,6 +125,10 @@ def _upcoming_builder():
     return tb
 
 
+def _extra_builder(p):
+    return client_utils.TextBuilder().text(p["text"]).link(p["link_text"], p["url"]).text(p.get("after", ""))
+
+
 def _intro_builder():
     return (
         client_utils.TextBuilder()
@@ -132,15 +142,16 @@ def _intro_builder():
 
 def _speaker_text(i, speaker):
     topic = f"\"{speaker['topic']}\"" if speaker.get("quote_topic", True) else speaker["topic"]
-    return f"{_lead_in(i)} {speaker['name']}, {speaker['org']}, on {topic}."
+    return f"{speaker.get('lead_in') or _lead_in(i)} {speaker['name']}, {speaker['org']}, on {topic}."
 
 
 def dry_run():
     texts = [_intro_builder().build_text()]
     texts += [_speaker_text(i, sp) for i, sp in enumerate(EVENT["speakers"])]
     texts += ["As usual you can watch the event on YouTube.  [card: " + EVENT["youtube_title"] + "]",
-              "You can also listen to it on Spotify.", "Or Apple Podcasts.",
-              _upcoming_builder().build_text()]
+              "You can also listen to it on Spotify.", "Or Apple Podcasts."]
+    texts += [_extra_builder(p).build_text() for p in EVENT.get("extra_posts", [])]
+    texts += [_upcoming_builder().build_text()]
     ok = True
     for n, t in enumerate(texts, 1):
         length = len(t)
@@ -162,7 +173,8 @@ def main():
     missing = [str(sp["photo"]) for sp in EVENT["speakers"] if not Path(sp["photo"]).exists()]
     if missing:
         raise SystemExit(f"Missing speaker photos: {', '.join(missing)}")
-    total = len(EVENT["speakers"]) + 5
+    extras = EVENT.get("extra_posts", [])
+    total = len(EVENT["speakers"]) + 5 + len(extras)
 
     client = Client()
     client.login(_secret("transformgov_talks_bluesky_handle"), _secret("transformgov_talks_bluesky_app_password"))
@@ -201,7 +213,7 @@ def main():
         embed=embed,
         reply_to=models.AppBskyFeedPost.ReplyRef(root=_strong_ref(root), parent=_strong_ref(parent)),
     )
-    print(f"Post {total - 3}/{total}: {reply.uri}")
+    print(f"Post {total - 3 - len(extras)}/{total}: {reply.uri}")
     parent = reply
 
     # Spotify
@@ -210,7 +222,7 @@ def main():
         text=text5,
         reply_to=models.AppBskyFeedPost.ReplyRef(root=_strong_ref(root), parent=_strong_ref(parent)),
     )
-    print(f"Post {total - 2}/{total}: {reply.uri}")
+    print(f"Post {total - 2 - len(extras)}/{total}: {reply.uri}")
     parent = reply
 
     # Apple Podcasts
@@ -219,8 +231,17 @@ def main():
         text=text6,
         reply_to=models.AppBskyFeedPost.ReplyRef(root=_strong_ref(root), parent=_strong_ref(parent)),
     )
-    print(f"Post {total - 1}/{total}: {reply.uri}")
+    print(f"Post {total - 1 - len(extras)}/{total}: {reply.uri}")
     parent = reply
+
+    # Optional extra posts (survey etc.)
+    for i, p in enumerate(extras):
+        reply = client.send_post(
+            text=_extra_builder(p),
+            reply_to=models.AppBskyFeedPost.ReplyRef(root=_strong_ref(root), parent=_strong_ref(parent)),
+        )
+        print(f"Post {total - len(extras) + i}/{total}: {reply.uri}")
+        parent = reply
 
     # Last post: upcoming events, each with a registration link
     text7 = _upcoming_builder()

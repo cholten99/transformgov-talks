@@ -25,58 +25,58 @@ import requests
 SECRETS_DIR = Path("/home/dave/secrets")
 
 EVENT = {
-    "subject": "TransformGov Talks Cymru : Our November 2026 Cardiff event!",
-    "location": "Yolk Recruitment in Cardiff",
-    "event_date": "18 November 2026",
+    "subject": "TransformGov Talks : Our November 2026 London event!",
+    "location": "the Ministry of Justice",
+    "event_date": "25 November 2026",
     # Without "title", the line reads "Hosted by <org>."
-    "host": {"org": "Transform Wales", "org_url": "https://transform.wales/"},
+    "host": {"name": "Gavin Freeguard", "title": "Director", "org": "State of the Future", "org_url": "https://sotf.org.uk/"},
     "sponsors_line": "Brought to you by our excellent sponsors GovCamp, dxw, TPXimpact, Ceva, Agile, State of the Future, Public Digital and Holistic Agility.",
     # In running order (check the Gemini notes). "quote_topic": False for a
-    # description rather than a talk title.
+    # description rather than a talk title. Optional "lead_in" replaces
+    # "Our second speaker was" etc. (e.g. two people giving one talk).
     "speakers": [
         {
-            "name": "Rachel Meese", "org": 'Head of UCD at <a href="https://dhcw.nhs.wales/" target="_blank" rel="noopener noreferrer">Digital Health and Care Wales</a>',
-            "topic": "building a user-centred design team in the Welsh public sector, and lessons from helping senior leaders recognise the value of user-centred design",
-            "quote_topic": False,
-            "photo_url": "https://www.transformgov.org.uk/images/2026-11-rachel-meese.jpg",
+            "name": "Peter Thomas", "org": 'Director of <a href="https://civilservicereformuk.com/" target="_blank" rel="noopener noreferrer">civilservicereformuk.com</a>',
+            "topic": "What 15 years of GDS tell us about successful reform",
+            "photo_url": "https://www.transformgov.org.uk/images/2026-11-peter-thomas.jpg",
         },
         {
-            "name": "Andy Regan", "org": 'Head of <a href="https://www.nesta.org.uk/" target="_blank" rel="noopener noreferrer">Nesta Cymru</a>',
-            "topic": "why government should test and learn rather than rely on big up-front plans",
+            "name": "Beatriz Brown", "org": '<a href="https://www.gov.uk/government/organisations/attorney-generals-office" target="_blank" rel="noopener noreferrer">Attorney General&rsquo;s Office</a>',
+            "topic": "public engagement on the rule of law",
             "quote_topic": False,
-            "photo_url": "https://www.transformgov.org.uk/images/2026-11-andy-regan.jpg",
+            "lead_in": "That was followed by",
+            "photo_url": "https://www.transformgov.org.uk/images/2026-11-beatriz-brown.jpg",
         },
         {
-            "name": "Omar Idris", "org": 'Head of Design at <a href="https://perago.co.uk/" target="_blank" rel="noopener noreferrer">Perago</a>',
-            "topic": "how a test-and-learn approach helps teams quickly find what works, with less risk",
-            "quote_topic": False,
-            "photo_url": "https://www.transformgov.org.uk/images/2026-11-omar-idris.jpg",
+            "name": "Tom Wynne-Morgan and Jack Strachan", "org": 'CustomerFirst, <a href="https://www.gov.uk/government/organisations/government-digital-service" target="_blank" rel="noopener noreferrer">Government Digital Service</a>',
+            "topic": "Transforming Gov: from digital transactions to digital decisions",
+            "lead_in": "Finally, we heard from",
+            "photo_url": "https://www.transformgov.org.uk/images/2026-11-tom-wynne-morgan-jack-strachan.jpg",
         },
     ],
-    "blog_url": "https://medium.com/@transformgovtalks/transformgov-talks-cymru-our-november-2026-cardiff-event-6a61a15aaf63",
-    "gemini_url": "https://docs.google.com/document/d/1DKyzAlhB1nADv2OGBmC99OOquvgabbm__vejrX5vf-8/edit?usp=sharing",
-    "youtube_url": "https://youtu.be/X8LxpuHTnD4",
-    "spotify_url": "https://open.spotify.com/episode/5eHaDHBmQUGPabZk0DeLDL",
-    "apple_url": "https://podcasts.apple.com/gb/podcast/transformgov-talks-cymru-november-2026/id1776623246?i=1000802785504",
+    "blog_url": "TODO",
+    "gemini_url": "https://docs.google.com/document/d/18t5jZpJEg57WDAaGbVuSR6VrW5huBACPo2WKL9qCOlg/edit?usp=sharing",
+    "youtube_url": "https://youtu.be/Lm0k1kYRJ7M",
+    "spotify_url": "TODO",
+    "apple_url": "TODO",
     # (label, url) pairs — drop any event that's already passed by the time of
-    # writing. No notices were given on the night in Cardiff: these are ours.
-    "parish_intro": "Here are a few other events and projects you might be interested in:",
+    # writing. Check against what was actually read out on the night; if
+    # nothing was, set "parish_intro" so the copy doesn't claim it was.
     "parish_notices": [
         ("Civic Punks", "https://civicpunks.com/"),
         ("Data Bites #63 (2 December)", "https://www.thinkdigitalpartners.com/data-bites/"),
         ("The National Strategy Project", "https://www.nationalstrategy.uk/"),
-        ("Open Data Camp (21\u201322 November)", "https://www.odcamp.uk/"),
         ("UKGovCamp (Manchester, 16 January)", "https://www.ukgovcamp.com/"),
+    ],
+    # Optional HTML paragraphs, placed after the parish notices.
+    "extra_paragraphs": [
+        '<strong>We&rsquo;d love your feedback!</strong> Please <a href="https://forms.gle/EV13pWuAjrZJKRWd6" target="_blank" rel="noopener noreferrer">fill in our short survey</a> to tell us what&rsquo;s working, what isn&rsquo;t and what you&rsquo;d like next. It takes about five minutes and every question is optional.',
+        '<strong>Can you help?</strong> We&rsquo;d like to speak to anyone in the Cabinet Office Constitution Group. If you can put us in touch with someone there, please <a href="mailto:transformgovtalks@gmail.com">email us at the usual address</a>.',
     ],
     "upcoming_events": [
         {
-            "date_line": "25 November 2026, 6-7pm, at the Ministry of Justice in London",
-            "speakers_line": "Peter Thomas (civilservicereformuk.com) on what 15 years of GDS tell us about successful reform; Tom Wynne-Morgan and Jack Strachan (Government Digital Service) on &lsquo;Transforming Gov: from digital transactions to digital decisions&rsquo;; and Beatriz Brown (Attorney General&rsquo;s Office) on public engagement on the rule of law",
-            "luma_url": "https://luma.com/8oaszd9g",
-        },
-        {
             "date_line": "9 December 2026, 6-7pm, at the Ministry of Justice in London",
-            "speakers_line": "speakers to be announced soon",
+            "speakers_line": "Nick Dean (Civil Service Policy Profession Unit) on &lsquo;Policy making and AI: thinking about the future&rsquo;, and Camilla Pallesen (Cabinet Office) on &lsquo;Shifting government from &ldquo;box-ticking consultations&rdquo; to participatory policymaking&rsquo;",
             "luma_url": "https://luma.com/4pwpi726",
         },
         {
@@ -108,7 +108,7 @@ def build_content(ev):
         raise SystemExit(f"Only {len(lead_ins)} speakers supported — add more lead-ins")
     for lead_in, speaker in zip(lead_ins, ev["speakers"]):
         speaker_blocks.append(
-            f'<p>{lead_in} {speaker["name"]}, {speaker["org"]}, on '
+            f'<p>{speaker.get("lead_in", lead_in)} {speaker["name"]}, {speaker["org"]}, on '
             + (f'&ldquo;{speaker["topic"]}&rdquo;' if speaker.get("quote_topic", True) else speaker["topic"])
             + '.</p>'
             + _image_block(speaker["photo_url"], speaker["name"])
@@ -140,6 +140,8 @@ def build_content(ev):
         for label, url in ev["parish_notices"]
     )
 
+    extras = "\n".join(f"<p>{p}</p>" for p in ev.get("extra_paragraphs", []))
+
     return f'''
 <table cellPadding="0" cellSpacing="0" style="width:100%;margin:0 auto"><tbody><tr><td>
 {_image_block("https://www.transformgov.org.uk/images/logo.png", "TransformGov Talks", width=536)}
@@ -164,6 +166,8 @@ def build_content(ev):
 
 <p>{ev.get("parish_intro", "At the end of the event, we included a few parish notices for other events and projects you might be interested in:")}</p>
 <ul>{notices}</ul>
+
+{extras}
 
 <p>Let us know if you have an event you&rsquo;d like us to publicise.</p>
 

@@ -28,7 +28,7 @@ AUTOMATION_DIR = Path(__file__).parent
 EVENT = {
     "location": "the Ministry of Justice",
     "when": "this evening",  # match when the thread actually goes out
-    "blog_url": "TODO",
+    "blog_url": "https://medium.com/@transformgovtalks/transformgov-talks-our-november-2026-london-event-52a3c0a09766",
     "youtube_url": "https://youtu.be/Lm0k1kYRJ7M",
     "youtube_title": "TransformGov Talks: November 2026",
     "youtube_thumb_url": "https://i.ytimg.com/vi/Lm0k1kYRJ7M/hqdefault.jpg",

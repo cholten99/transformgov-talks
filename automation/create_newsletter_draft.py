@@ -54,7 +54,7 @@ EVENT = {
             "photo_url": "https://www.transformgov.org.uk/images/2026-11-tom-wynne-morgan-jack-strachan.jpg",
         },
     ],
-    "blog_url": "TODO",
+    "blog_url": "https://medium.com/@transformgovtalks/transformgov-talks-our-november-2026-london-event-52a3c0a09766",
     "gemini_url": "https://docs.google.com/document/d/18t5jZpJEg57WDAaGbVuSR6VrW5huBACPo2WKL9qCOlg/edit?usp=sharing",
     "youtube_url": "https://youtu.be/Lm0k1kYRJ7M",
     "spotify_url": "https://open.spotify.com/episode/2aKMCmPOh5rgOjOsdqNmWP",

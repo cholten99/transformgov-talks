@@ -102,41 +102,6 @@
           <li class="h-full">
             <article class="h-full rounded-2xl bg-white/70 p-4 md:p-5 shadow flex flex-col">
               <div class="flex items-center gap-4">
-                <img src="/images/us/Derek.avif" alt="Photo of Derek Alton"
-                     class="h-20 w-20 md:h-28 md:w-28 rounded-xl object-cover bg-black/10" loading="lazy" />
-                <div>
-                  <h2 class="text-xl md:text-2xl font-black leading-tight">Derek Alton</h2>
-                  <p class="text-base md:text-lg opacity-80">Co-organiser</p>
-                </div>
-              </div>
-
-              <p class="mt-4 text-base md:text-lg">
-              <p class="mt-4">Derek is passionate about making government work better for people and the planet.</p>
-              <p class="mt-4">He has spent the last 15 years exploring this work from different angles, both inside and alongside government. After studying public sector innovation in academia,</p>
-              <p class="mt-4">Derek spent 6 years at the heart of digital transformation work for the Government of Canada. Through this work, he became connected to global communities like OneTeamGov and got hooked.</p>
-              <p class="mt-4">In 2022, he moved to the UK to do this work full-time as Community Insights Lead at Apolitical, connecting public servants around the world with innovative ideas and practices to improve government.
-              </p>
-
-              <!-- Links / socials -->
-              <div class="mt-4 flex flex-wrap items-center gap-3">
-                <a href="mailto:alton.derek@gmail.com" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-black/5 hover:bg-black/10 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-                  <img src="/images/icons/email.svg" alt="" class="h-5 w-5" loading="lazy" /> Email
-                </a>
-                <a href="https://www.linkedin.com/in/derek-alton-99ab8921/" target="_blank" rel="noopener"
-                   class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-black/5 hover:bg-black/10 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-                  <img src="/images/icons/linkedin.svg" alt="" class="h-5 w-5" loading="lazy" /> LinkedIn
-                </a>
-                <a href="https://bsky.app/profile/derekalton.bsky.social" target="_blank" rel="noopener"
-                   class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-black/5 hover:bg-black/10 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-                  <img src="/images/icons/bluesky.svg" alt="" class="h-5 w-5" loading="lazy" /> Bluesky
-                </a>
-              </div>
-            </article>
-          </li>
-
-          <li class="h-full">
-            <article class="h-full rounded-2xl bg-white/70 p-4 md:p-5 shadow flex flex-col">
-              <div class="flex items-center gap-4">
                 <img src="/images/us/Jeff.jpg" alt="Photo of Jeff Allen"
                      class="h-20 w-20 md:h-28 md:w-28 rounded-xl object-cover bg-black/10" loading="lazy" />
                 <div>

@@ -1,4 +1,13 @@
 events:
+- month: 'November 2026'
+  items:
+  - 'Peter Thomas, Director of civilservicereformuk.com, on ''What 15 years of GDS tell us about successful reform''.'
+  - 'Beatriz Brown, Attorney General''s Office, on public engagement on the rule of law.'
+  - 'Tom Wynne-Morgan, Deputy Director, CustomerFirst, GDS, and Jack Strachan, Senior Service Designer, CustomerFirst, GDS, on ''Transforming Gov: from digital transactions to digital decisions''.'
+  links:
+    youtube: https://youtu.be/Lm0k1kYRJ7M
+    spotify: https://open.spotify.com/episode/2aKMCmPOh5rgOjOsdqNmWP
+    apple podcasts: https://podcasts.apple.com/gb/podcast/transformgov-talks-november-2026/id1776623246?i=1000804077968
 - month: 'November 2026 — TransformGov Talks Cymru (Yolk Recruitment, Cardiff, Wales)'
   items:
   - 'Rachel Meese, Head of UCD, Digital Health and Care Wales, on building a user-centred design team in the Welsh public sector.'

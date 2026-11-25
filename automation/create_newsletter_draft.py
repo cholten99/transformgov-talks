@@ -57,8 +57,8 @@ EVENT = {
     "blog_url": "TODO",
     "gemini_url": "https://docs.google.com/document/d/18t5jZpJEg57WDAaGbVuSR6VrW5huBACPo2WKL9qCOlg/edit?usp=sharing",
     "youtube_url": "https://youtu.be/Lm0k1kYRJ7M",
-    "spotify_url": "TODO",
-    "apple_url": "TODO",
+    "spotify_url": "https://open.spotify.com/episode/2aKMCmPOh5rgOjOsdqNmWP",
+    "apple_url": "https://podcasts.apple.com/gb/podcast/transformgov-talks-november-2026/id1776623246?i=1000804077968",
     # (label, url) pairs — drop any event that's already passed by the time of
     # writing. Check against what was actually read out on the night; if
     # nothing was, set "parish_intro" so the copy doesn't claim it was.

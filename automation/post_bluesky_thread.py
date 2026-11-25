@@ -32,8 +32,8 @@ EVENT = {
     "youtube_url": "https://youtu.be/Lm0k1kYRJ7M",
     "youtube_title": "TransformGov Talks: November 2026",
     "youtube_thumb_url": "https://i.ytimg.com/vi/Lm0k1kYRJ7M/hqdefault.jpg",
-    "spotify_url": "TODO",
-    "apple_url": "TODO",
+    "spotify_url": "https://open.spotify.com/episode/2aKMCmPOh5rgOjOsdqNmWP",
+    "apple_url": "https://podcasts.apple.com/gb/podcast/transformgov-talks-november-2026/id1776623246?i=1000804077968",
     # In running order (check the Gemini notes).
     # "quote_topic": False for a description rather than a talk title;
     # optional "lead_in" replaces "Our first speaker was" etc.

@@ -24,7 +24,7 @@ If you weren't able to attend, you can catch up on the event in more detail:
 
 - Read the [Gemini AI Summary](https://docs.google.com/document/d/18t5jZpJEg57WDAaGbVuSR6VrW5huBACPo2WKL9qCOlg/edit?usp=sharing)
 - [Video on YouTube](https://youtu.be/Lm0k1kYRJ7M)
-- Listen on [Spotify](TODO-SPOTIFY) or [Apple Podcasts](TODO-APPLE)
+- Listen on [Spotify](https://open.spotify.com/episode/2aKMCmPOh5rgOjOsdqNmWP) or [Apple Podcasts](https://podcasts.apple.com/gb/podcast/transformgov-talks-november-2026/id1776623246?i=1000804077968)
 
 At the end of the event, we included a few parish notices for other events and projects you might be interested in:
 

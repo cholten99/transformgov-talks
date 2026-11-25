@@ -545,3 +545,31 @@ Rules found this run are folded into the runbook and items above. History:
   `.htaccess`) — it was publicly readable until 2026-11-18. Cloudflare caches
   files for up to 4 hours, so a URL fetched before blocking keeps working
   until its cache expires; none of the server's Cloudflare tokens can purge.
+
+## November 2026 London run (2026-11-25) — what changed
+
+- **Spotify/Apple links: use headless Firefox on daves-pc, not the scrapers.**
+  Both were live in the apps within ~45 min of the feed going out, while
+  `check_episode_links.py` still said "not indexed" (iTunes Lookup and the
+  static Spotify page both lag). What found them:
+  `ssh daves-pc '~/bin/ff-check "https://podcasts.apple.com/gb/search?term=<title>" --wait "a[href*=\"/podcast/\"]" --viewport --js "<return links whose href contains the episode slug>"'`
+  and the same on `open.spotify.com/show/0PUIa0T6fVxo0UkcTO9J2M` with
+  `a[href*="/episode/"]` filtered by title text. Match on the slug
+  (`transformgov-talks-november-2026`) so Cymru/older years don't match.
+  Apple shows the episode as posted at its `pub_date` (event start), not
+  publish time.
+- **Running order:** Luma listed Tom & Jack second; Beatriz actually spoke
+  second. Always check the transcript before uploading to YouTube (the
+  description can't be edited later with the upload-only token).
+- **Unlabelled speaker photos:** match them to people from the recording —
+  the camera strip (right side of the Meet layout; crop
+  `crop=iw*0.25:ih*0.2:iw*0.75:ih*0.37`) at transcript timestamps where
+  someone says "I'm …". One photo was the host (Gavin), not a speaker.
+  Two people giving one talk: one side-by-side image, caption "(left)/(right)".
+- **Scripts:** optional per-speaker `lead_in`; newsletter `extra_paragraphs`
+  (survey, asks); Bluesky `extra_posts` (posted before the final one).
+  Website notices strip drafted in `<event>/notices-section.html`.
+- **Guest CSV** can be taken before the event (registrations don't change
+  much); found in daves-pc `~/Downloads`, deleted there after processing.
+- When stopping a background poll, kill by PID — `pkill -f`/`pgrep -f` on a
+  pattern in your own command line kills the command itself.

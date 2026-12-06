@@ -17,6 +17,17 @@ for links that don't exist yet (both scripts refuse to post while any remain;
 `--dry-run` previews). Run the scripts with
 `/var/www/podcast-host/venv/bin/python`.
 
+**Working files go in `/tmp/tgt-<YYYY-MM>-<slug>/`, never in `~`.** That means the
+recording, the MP3, the exported Gemini notes/transcript and any
+background-job logs. Nothing in it is kept (the outputs live
+in `automation/<YYYY-MM>-<slug>/`, YouTube, the podcast feed and the site),
+and a folder in `~` gets flagged by the nightly system-doc drift check (as
+`~/tgt-2026-11-london/` was on 2026-11-26). The server's `/tmp` is a RAM-backed
+tmpfs (3.6 GB in total): run `df -h /tmp` before downloading the recording (~0.6-0.8 GB)
+and check the copied file's size matches Drive's, since a full tmpfs truncates
+files without failing loudly. Delete the folder once A1 and A2 are both done
+(a reboot also clears it).
+
 **London vs Cymru:** Cymru (Cardiff) events are hosted by Transform Wales
 (host line "Hosted by Transform Wales." — `host` with only `org`/`org_url`),
 usually have three speakers, and get the same newsletter, Bluesky account and
@@ -29,7 +40,7 @@ MP3 `TGT_Wales_<Month>_<Year>.mp3`, dashboard `TGT Cymru <Month> <Year>`.
 
 | Track | Steps | Blocked on |
 |---|---|---|
-| A. Video | find the files with `rclone lsf -R --max-age 6h TGT:` (Meet makes a **new** "Google Meet" folder each event — see item 1); ask Dave to share that folder with the service account as Editor; `rclone copyto` the recording to a working dir in `~` | nothing |
+| A. Video | find the files with `rclone lsf -R --max-age 6h TGT:` (Meet makes a **new** "Google Meet" folder each event — see item 1); ask Dave to share that folder with the service account as Editor; `rclone copyto` the recording to the event's working dir in `/tmp` (see above) | nothing |
 | B. YouTube auth | `upload_youtube.py --consent-url` → Dave approves as the TGT account → `--auth-code '<pasted URL>'` (~30s; token lasts 7 days, so can be done before the event) | nothing |
 | C. Photos | from the Mac's Downloads (`ssh macair-new`) or Dave's email → resize to 1200px wide **and re-save without EXIF** (phone photos carry GPS) → `images/<YYYY-MM>-<first>-<last>.jpg` (the newsletter needs public image URLs) | nothing |
 | D. Guest CSV → Kit + dashboard | `scp` the CSV into `private/` (chmod 600) → `sync_luma.py` → add opt-ins to Kit (item 10) → `sync_kit.py` → **delete the CSV** (it holds guests' details; everything needed is now in `data/` and Kit) | nothing |

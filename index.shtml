@@ -21,7 +21,6 @@
           <h2 class="font-bold inline">Related events:</h2>
           <span class="ml-1">
             <a href="https://civicpunks.com/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:underline-offset-4">Civic Punks</a> ·
-            <a href="https://www.thinkdigitalpartners.com/data-bites/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:underline-offset-4">Data Bites</a> (2 Dec) ·
             <a href="https://www.nationalstrategy.uk/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:underline-offset-4">The National Strategy Project</a> ·
             <a href="https://luma.com/37mhg0zv" target="_blank" rel="noopener" class="underline underline-offset-2 hover:underline-offset-4">TransformGov Talks Cymru</a> (28 Jan) ·
             <a href="https://www.ukgovcamp.com/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:underline-offset-4">UKGovCamp</a> (16 Jan)
@@ -71,15 +70,12 @@
       <aside class="h-full flex flex-col gap-2">
         <!-- Let the top card take remaining space -->
         <section class="p-4 space-y-2 rounded-lg tg-bg-cell flex-1 min-h-0 flex flex-col justify-evenly">
-          <h2 class="text-xl font-bold">Our December London event!</h2>
+          <h2 class="text-xl font-bold">Our January London event!</h2>
           <p class="mt-2">
-            Join us on <span class="font-bold">9th December</span> at <span class="font-bold">6pm</span> for presentations, hosted by <span class="font-bold">Gavin Freeguard</span>, Director, State of the Future.
+            Join us on <span class="font-bold">27th January</span> at <span class="font-bold">6pm</span> for presentations, hosted by <span class="font-bold">State of the Future</span>.
           </p>
           <p class="mt-2">
-            <span class="font-bold">Nick Dean</span>, Joint Head of the Civil Service Policy Profession Unit, on 'Policy making and AI: thinking about the future'
-          </p>
-          <p class="mt-2">
-            <span class="font-bold">Camilla Pallesen</span>, Head of Consultation and Public Participation, Cabinet Office, on 'Shifting government from "box-ticking consultations" to participatory policymaking'
+            Two exciting speakers to be announced soon!
           </p>
           <p class="mt-2">
             The event will be streamed <a href="https://meet.google.com/uxj-ckeb-vpr" target="_blank" rel="noopener" class="underline">here</a>, followed by pizza, drinks and an opportunity to meet fellow government transformers.
@@ -100,7 +96,7 @@
         <section class="p-4 rounded-lg tg-bg-cell">
           <h2 class="text-xl font-bold">Watch our latest video</h2>
           <div class="mt-2 w-full aspect-video">
-            <iframe class="w-full h-full" src="https://www.youtube.com/embed/Lm0k1kYRJ7M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/j66DuVim06Q" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
         </section>
       </aside>

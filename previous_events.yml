@@ -1,4 +1,12 @@
 events:
+- month: 'December 2026'
+  items:
+  - 'Nick Dean, Joint Head of the Civil Service Policy Profession Unit, on ''Policy making and AI: thinking about the future''.'
+  - 'Camilla Pallesen, Head of Consultation and Public Participation, Cabinet Office, on ''Shifting government from "box-ticking consultations" to participatory policymaking''.'
+  links:
+    youtube: https://youtu.be/j66DuVim06Q
+    spotify: https://open.spotify.com/episode/737JZ5ooSwBzkaNd2wSXMG
+    apple podcasts: https://podcasts.apple.com/gb/podcast/transformgov-talks-december-2026/id1776623246?i=1000807509066
 - month: 'November 2026'
   items:
   - 'Peter Thomas, Director of civilservicereformuk.com, on ''What 15 years of GDS tell us about successful reform''.'

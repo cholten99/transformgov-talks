@@ -14,7 +14,8 @@ Upload:
     python3 upload_youtube.py VIDEO.mp4 META.json [--dry-run]
 META.json: {"title": ..., "description": ..., "categoryId": "25"}
 Uploads resumably in 16 MB chunks and prints the video URL at the end.
-Always public (every TGT video has been).
+Public by default (every TGT video has been); add --private to upload it private
+(then switch it to public in YouTube Studio; this upload-only token can't change it later).
 """
 import json
 import os
@@ -85,7 +86,7 @@ def main():
     body = {
         "snippet": {"title": meta["title"], "description": meta["description"],
                     "categoryId": meta.get("categoryId", "25"), "defaultLanguage": "en"},
-        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "embeddable": True},
+        "status": {"privacyStatus": "private" if "--private" in sys.argv else "public", "selfDeclaredMadeForKids": False, "embeddable": True},
     }
     size = os.path.getsize(video)
     print(f"{video}: {size / 1e6:.0f} MB\nTitle: {meta['title']}\n\n{meta['description']}\n")

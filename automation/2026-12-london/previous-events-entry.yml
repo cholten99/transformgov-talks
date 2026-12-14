@@ -1,0 +1,11 @@
+# HOLD: do not add until speaker approval. Goes at the top of events: in previous_events.yml, then rebuild with build_previous.py
+# Fill in the TODOs (YouTube = the private upload's URL made public in Studio; Spotify/Apple once indexed; blog once on Medium).
+- month: 'December 2026'
+  items:
+  - 'Nick Dean, Joint Head of the Civil Service Policy Profession Unit, on ''Policy making and AI: thinking about the future''.'
+  - 'Camilla Pallesen, Head of Consultation and Public Participation, Cabinet Office, on ''Shifting government from "box-ticking consultations" to participatory policymaking''.'
+  links:
+    blog: TODO
+    youtube: TODO
+    spotify: TODO
+    apple podcasts: TODO

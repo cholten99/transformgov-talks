@@ -27,58 +27,49 @@ AUTOMATION_DIR = Path(__file__).parent
 
 EVENT = {
     "location": "the Ministry of Justice",
-    "when": "this evening",  # match when the thread actually goes out
-    "blog_url": "https://medium.com/@transformgovtalks/transformgov-talks-our-november-2026-london-event-52a3c0a09766",
-    "youtube_url": "https://youtu.be/Lm0k1kYRJ7M",
-    "youtube_title": "TransformGov Talks: November 2026",
-    "youtube_thumb_url": "https://i.ytimg.com/vi/Lm0k1kYRJ7M/hqdefault.jpg",
-    "spotify_url": "https://open.spotify.com/episode/2aKMCmPOh5rgOjOsdqNmWP",
-    "apple_url": "https://podcasts.apple.com/gb/podcast/transformgov-talks-november-2026/id1776623246?i=1000804077968",
-    # In running order (check the Gemini notes).
+    "when": "last week",  # match when the thread actually goes out
+    "blog_url": "TODO",
+    "youtube_url": "https://youtu.be/j66DuVim06Q",
+    "youtube_title": "TransformGov Talks: December 2026",
+    "youtube_thumb_url": "https://i.ytimg.com/vi/j66DuVim06Q/hqdefault.jpg",
+    "spotify_url": "https://open.spotify.com/episode/737JZ5ooSwBzkaNd2wSXMG",
+    "apple_url": "https://podcasts.apple.com/gb/podcast/transformgov-talks-december-2026/id1776623246?i=1000807509066",
+    # In running order (check the Gemini notes: Luma's order may not match).
     # "quote_topic": False for a description rather than a talk title;
     # optional "lead_in" replaces "Our first speaker was" etc.
     "speakers": [
         {
-            "name": "Peter Thomas",
-            "org": "Director of civilservicereformuk.com",
-            "topic": "What 15 years of GDS tell us about successful reform",
-            "photo": AUTOMATION_DIR.parent / "images" / "2026-11-peter-thomas.jpg",
+            "name": "Nick Dean",
+            "org": "Civil Service Policy Profession Unit",
+            "topic": "Policy making and AI: thinking about the future",
+            "photo": AUTOMATION_DIR / "2026-12-london" / "photos" / "2026-12-nick-dean.jpg",  # held back from images/ until speaker approval
         },
         {
-            "name": "Beatriz Brown",
-            "org": "Attorney General's Office",
-            "topic": "public engagement on the rule of law",
-            "quote_topic": False,
-            "photo": AUTOMATION_DIR.parent / "images" / "2026-11-beatriz-brown.jpg",
-        },
-        {
-            "name": "Tom Wynne-Morgan and Jack Strachan",
-            "org": "CustomerFirst, Government Digital Service",
-            "topic": "Transforming Gov: from digital transactions to digital decisions",
-            "photo": AUTOMATION_DIR.parent / "images" / "2026-11-tom-wynne-morgan-jack-strachan.jpg",
+            "name": "Camilla Pallesen",
+            "org": "Cabinet Office",
+            "topic": "Shifting government from \"box-ticking consultations\" to participatory policymaking",
+            "photo": AUTOMATION_DIR / "2026-12-london" / "photos" / "2026-12-camilla-pallesen.jpg",  # held back from images/ until speaker approval
         },
     ],
-    # Optional posts just before the final one: text, then a link, then text.
-    "extra_posts": [
+    # Optional posts straight after the intro (before the speakers): text, link, text.
+    "early_posts": [
         {
             "text": "We'd love your feedback! Our short survey takes about five minutes and every question is optional. ",
             "link_text": "Fill it in here", "url": "https://forms.gle/EV13pWuAjrZJKRWd6", "after": ".",
         },
-        {
-            "text": "We'd also like to speak to anyone in the Cabinet Office Constitution Group. If you can put us in touch with someone there, please email us at ",
-            "link_text": "transformgovtalks@gmail.com", "url": "mailto:transformgovtalks@gmail.com", "after": ".",
-        },
     ],
+    # Optional posts just before the final one: text, then a link, then text.
+    "extra_posts": [],
     # Final post. "intro" heads it; each event gets a "Register now!" link.
     "upcoming_intro": "Our next events:",
     "upcoming_events": [
         {
-            "text": "9 December, MoJ, London: Nick Dean (Civil Service Policy Profession Unit) and Camilla Pallesen (Cabinet Office).",
-            "luma_url": "https://luma.com/4pwpi726",
+            "text": "27 January, MoJ, London: speakers to be announced soon.",
+            "luma_url": "https://luma.com/nskawzs5",
         },
         {
-            "text": "Late January, Cardiff: details coming soon.",
-            "luma_url": None,
+            "text": "28 January, Cardiff (TGT Cymru): Monika Swiatek (Public Health Wales), Joshua Hunt (Digital Health and Care Wales) and Tim Smith (Powys Teaching Health Board).",
+            "luma_url": "https://luma.com/37mhg0zv",
         },
     ],
 }
@@ -147,6 +138,7 @@ def _speaker_text(i, speaker):
 
 def dry_run():
     texts = [_intro_builder().build_text()]
+    texts += [_extra_builder(p).build_text() for p in EVENT.get("early_posts", [])]
     texts += [_speaker_text(i, sp) for i, sp in enumerate(EVENT["speakers"])]
     texts += ["As usual you can watch the event on YouTube.  [card: " + EVENT["youtube_title"] + "]",
               "You can also listen to it on Spotify.", "Or Apple Podcasts."]
@@ -174,7 +166,8 @@ def main():
     if missing:
         raise SystemExit(f"Missing speaker photos: {', '.join(missing)}")
     extras = EVENT.get("extra_posts", [])
-    total = len(EVENT["speakers"]) + 5 + len(extras)
+    early = EVENT.get("early_posts", [])
+    total = len(EVENT["speakers"]) + 5 + len(extras) + len(early)
 
     client = Client()
     client.login(_secret("transformgov_talks_bluesky_handle"), _secret("transformgov_talks_bluesky_app_password"))
@@ -185,6 +178,15 @@ def main():
     print(f"Post 1/{total} (root): {root.uri}")
     parent = root
 
+    # Optional early posts straight after the intro (survey etc.)
+    for i, p in enumerate(early):
+        reply = client.send_post(
+            text=_extra_builder(p),
+            reply_to=models.AppBskyFeedPost.ReplyRef(root=_strong_ref(root), parent=_strong_ref(parent)),
+        )
+        print(f"Post {i + 2}/{total}: {reply.uri}")
+        parent = reply
+
     # Then one post per speaker, each with their photo
     for i, speaker in enumerate(EVENT["speakers"]):
         text = _speaker_text(i, speaker)
@@ -194,7 +196,7 @@ def main():
             image_alt=speaker["name"],
             reply_to=models.AppBskyFeedPost.ReplyRef(root=_strong_ref(root), parent=_strong_ref(parent)),
         )
-        print(f"Post {i + 2}/{total}: {reply.uri}")
+        print(f"Post {i + 2 + len(early)}/{total}: {reply.uri}")
         parent = reply
 
     # YouTube, as a real embed card (template says "Embed YouTube video")

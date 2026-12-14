@@ -25,9 +25,9 @@ import requests
 SECRETS_DIR = Path("/home/dave/secrets")
 
 EVENT = {
-    "subject": "TransformGov Talks : Our November 2026 London event!",
+    "subject": "TransformGov Talks : Our December 2026 London event!",
     "location": "the Ministry of Justice",
-    "event_date": "25 November 2026",
+    "event_date": "9 December 2026",
     # Without "title", the line reads "Hosted by <org>."
     "host": {"name": "Gavin Freeguard", "title": "Director", "org": "State of the Future", "org_url": "https://sotf.org.uk/"},
     "sponsors_line": "Brought to you by our excellent sponsors GovCamp, dxw, TPXimpact, Ceva, Agile, State of the Future, Public Digital and Holistic Agility.",
@@ -36,54 +36,48 @@ EVENT = {
     # "Our second speaker was" etc. (e.g. two people giving one talk).
     "speakers": [
         {
-            "name": "Peter Thomas", "org": 'Director of <a href="https://civilservicereformuk.com/" target="_blank" rel="noopener noreferrer">civilservicereformuk.com</a>',
-            "topic": "What 15 years of GDS tell us about successful reform",
-            "photo_url": "https://www.transformgov.org.uk/images/2026-11-peter-thomas.jpg",
+            "name": "Nick Dean", "org": "Joint Head of the Civil Service Policy Profession Unit",
+            "topic": "Policy making and AI: thinking about the future",
+            "photo_url": "https://www.transformgov.org.uk/images/2026-12-nick-dean.jpg",  # photo still in automation/2026-12-london/photos/: move into images/ at publication
         },
         {
-            "name": "Beatriz Brown", "org": '<a href="https://www.gov.uk/government/organisations/attorney-generals-office" target="_blank" rel="noopener noreferrer">Attorney General&rsquo;s Office</a>',
-            "topic": "public engagement on the rule of law",
-            "quote_topic": False,
+            "name": "Camilla Pallesen", "org": 'Head of Consultation and Public Participation, <a href="https://www.gov.uk/government/organisations/cabinet-office" target="_blank" rel="noopener noreferrer">Cabinet Office</a>',
+            "topic": "Shifting government from &ldquo;box-ticking consultations&rdquo; to participatory policymaking",
             "lead_in": "That was followed by",
-            "photo_url": "https://www.transformgov.org.uk/images/2026-11-beatriz-brown.jpg",
-        },
-        {
-            "name": "Tom Wynne-Morgan and Jack Strachan", "org": 'CustomerFirst, <a href="https://www.gov.uk/government/organisations/government-digital-service" target="_blank" rel="noopener noreferrer">Government Digital Service</a>',
-            "topic": "Transforming Gov: from digital transactions to digital decisions",
-            "lead_in": "Finally, we heard from",
-            "photo_url": "https://www.transformgov.org.uk/images/2026-11-tom-wynne-morgan-jack-strachan.jpg",
+            "photo_url": "https://www.transformgov.org.uk/images/2026-12-camilla-pallesen.jpg",  # photo still in automation/2026-12-london/photos/: move into images/ at publication
         },
     ],
-    "blog_url": "https://medium.com/@transformgovtalks/transformgov-talks-our-november-2026-london-event-52a3c0a09766",
-    "gemini_url": "https://docs.google.com/document/d/18t5jZpJEg57WDAaGbVuSR6VrW5huBACPo2WKL9qCOlg/edit?usp=sharing",
-    "youtube_url": "https://youtu.be/Lm0k1kYRJ7M",
-    "spotify_url": "https://open.spotify.com/episode/2aKMCmPOh5rgOjOsdqNmWP",
-    "apple_url": "https://podcasts.apple.com/gb/podcast/transformgov-talks-november-2026/id1776623246?i=1000804077968",
-    # (label, url) pairs — drop any event that's already passed by the time of
-    # writing. Check against what was actually read out on the night; if
-    # nothing was, set "parish_intro" so the copy doesn't claim it was.
+    "blog_url": "TODO",
+    "gemini_url": "https://docs.google.com/document/d/15G_x5At0nHKTeZhVw1BLGWKfvKGTojJd2XgMvmn-740/edit?usp=sharing",
+    "youtube_url": "https://youtu.be/j66DuVim06Q",
+    "spotify_url": "https://open.spotify.com/episode/737JZ5ooSwBzkaNd2wSXMG",
+    "apple_url": "https://podcasts.apple.com/gb/podcast/transformgov-talks-december-2026/id1776623246?i=1000807509066",
+    # (label, url) pairs. Same as November's, minus Data Bites (2 Dec, passed).
+    # Check against what was actually read out on the night; if nothing was,
+    # set "parish_intro" so the copy doesn't claim it was.
+    # Only UKGovCamp was read out on the night (transcript 00:58:29), so don't claim all three were.
+    "parish_intro": "At the end of the event we mentioned UKGovCamp. Here are that and a few other events and projects you might be interested in:",
     "parish_notices": [
         ("Civic Punks", "https://civicpunks.com/"),
-        ("Data Bites #63 (2 December)", "https://www.thinkdigitalpartners.com/data-bites/"),
         ("The National Strategy Project", "https://www.nationalstrategy.uk/"),
         ("UKGovCamp (Manchester, 16 January)", "https://www.ukgovcamp.com/"),
     ],
-    # Optional HTML paragraphs, placed after the parish notices.
-    "extra_paragraphs": [
+    # Optional HTML paragraphs right after the "Our latest event took place..." line.
+    "top_paragraphs": [
         '<strong>We&rsquo;d love your feedback!</strong> Please <a href="https://forms.gle/EV13pWuAjrZJKRWd6" target="_blank" rel="noopener noreferrer">fill in our short survey</a> to tell us what&rsquo;s working, what isn&rsquo;t and what you&rsquo;d like next. It takes about five minutes and every question is optional.',
-        '<strong>Can you help?</strong> We&rsquo;d like to speak to anyone in the Cabinet Office Constitution Group. If you can put us in touch with someone there, please <a href="mailto:transformgovtalks@gmail.com">email us at the usual address</a>.',
     ],
+    # Optional HTML paragraphs, placed after the parish notices.
+    "extra_paragraphs": [],
     "upcoming_events": [
         {
-            "date_line": "9 December 2026, 6-7pm, at the Ministry of Justice in London",
-            "speakers_line": "Nick Dean (Civil Service Policy Profession Unit) on &lsquo;Policy making and AI: thinking about the future&rsquo;, and Camilla Pallesen (Cabinet Office) on &lsquo;Shifting government from &ldquo;box-ticking consultations&rdquo; to participatory policymaking&rsquo;",
-            "luma_url": "https://luma.com/4pwpi726",
+            "date_line": "27 January 2027, 6-7pm, at the Ministry of Justice in London",
+            "speakers_line": "speakers to be announced soon",
+            "luma_url": "https://luma.com/nskawzs5",
         },
         {
-            # No Luma page yet: listed without a register link.
-            "date_line": "Late January 2027, our next TransformGov Talks Cymru in Cardiff",
-            "speakers_line": "details coming soon",
-            "luma_url": None,
+            "date_line": "28 January 2027, 5.30pm, TransformGov Talks Cymru at Digital Health and Care Wales in Cardiff",
+            "speakers_line": "Monika Swiatek (Public Health Wales), Joshua Hunt (Digital Health and Care Wales) and Tim Smith (Powys Teaching Health Board)",
+            "luma_url": "https://luma.com/37mhg0zv",
         },
     ],
 }
@@ -141,6 +135,8 @@ def build_content(ev):
     )
 
     extras = "\n".join(f"<p>{p}</p>" for p in ev.get("extra_paragraphs", []))
+    # Optional paragraphs right after the "Our latest event took place..." line (survey etc.)
+    top_extras = "\n\n".join(f"<p>{p}</p>" for p in ev.get("top_paragraphs", []))
 
     return f'''
 <table cellPadding="0" cellSpacing="0" style="width:100%;margin:0 auto"><tbody><tr><td>
@@ -149,6 +145,8 @@ def build_content(ev):
 <p>Hi everyone,</p>
 
 <p>Our latest event took place at {ev["location"]} (and online!) on {ev["event_date"]}.</p>
+
+{top_extras}
 
 <p>{ev["sponsors_line"]}</p>
 

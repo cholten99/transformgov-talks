@@ -11,3 +11,5 @@
 - Blog docx on TGT Drive carries a DRAFT line at top; rebuild/re-upload once links exist.
 
 2026-12-14: PUBLISHED (speaker approval). Remaining: video Unlisted -> Public in Studio, then run sync_youtube.py; Medium post; then blog_url into both scripts (+ previous_events.yml), Kit draft, Bluesky thread.
+
+14 Dec 2026: Kit newsletter sent by Dave; 8-post Bluesky thread posted (root 3n4nxmig72l2n). Do not re-run either script. December post-event complete.

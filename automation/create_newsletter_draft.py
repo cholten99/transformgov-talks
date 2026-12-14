@@ -47,7 +47,7 @@ EVENT = {
             "photo_url": "https://www.transformgov.org.uk/images/2026-12-camilla-pallesen.jpg",  # photo still in automation/2026-12-london/photos/: move into images/ at publication
         },
     ],
-    "blog_url": "TODO",
+    "blog_url": "https://medium.com/@transformgovtalks/transformgov-talks-our-december-2026-london-event-6f045fc2955a",
     "gemini_url": "https://docs.google.com/document/d/15G_x5At0nHKTeZhVw1BLGWKfvKGTojJd2XgMvmn-740/edit?usp=sharing",
     "youtube_url": "https://youtu.be/j66DuVim06Q",
     "spotify_url": "https://open.spotify.com/episode/737JZ5ooSwBzkaNd2wSXMG",
@@ -58,9 +58,9 @@ EVENT = {
     # Only UKGovCamp was read out on the night (transcript 00:58:29), so don't claim all three were.
     "parish_intro": "At the end of the event we mentioned UKGovCamp. Here are that and a few other events and projects you might be interested in:",
     "parish_notices": [
+        ("UKGovCamp (Manchester, 16 January)", "https://www.ukgovcamp.com/"),
         ("Civic Punks", "https://civicpunks.com/"),
         ("The National Strategy Project", "https://www.nationalstrategy.uk/"),
-        ("UKGovCamp (Manchester, 16 January)", "https://www.ukgovcamp.com/"),
     ],
     # Optional HTML paragraphs right after the "Our latest event took place..." line.
     "top_paragraphs": [
@@ -68,6 +68,7 @@ EVENT = {
     ],
     # Optional HTML paragraphs, placed after the parish notices.
     "extra_paragraphs": [],
+    "closing_paragraphs": ["Have an excellent festive season.", "The TransformGov Talks team."],
     "upcoming_events": [
         {
             "date_line": "27 January 2027, 6-7pm, at the Ministry of Justice in London",
@@ -129,6 +130,8 @@ def build_content(ev):
         )
         upcoming_html = f'<p>Finally, our next events are:</p>\n<ul>{items}</ul>'
 
+    closing = "\n\n".join(f"<p>{p}</p>" for p in ev.get("closing_paragraphs", []))
+
     notices = "".join(
         f'<li><a href="{url}" target="_blank" rel="noopener noreferrer">{label}</a></li>'
         for label, url in ev["parish_notices"]
@@ -170,6 +173,8 @@ def build_content(ev):
 <p>Let us know if you have an event you&rsquo;d like us to publicise.</p>
 
 {upcoming_html}
+
+{closing}
 
 </td></tr></tbody></table>
 '''

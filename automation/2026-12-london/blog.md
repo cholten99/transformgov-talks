@@ -26,9 +26,9 @@ If you weren't able to attend, you can catch up on the event in more detail:
 
 At the end of the event we mentioned UKGovCamp. Here are that and a few other events and projects you might be interested in:
 
+- [UKGovCamp](https://www.ukgovcamp.com/) (Manchester, 16 January)
 - [Civic Punks](https://civicpunks.com/)
 - [The National Strategy Project](https://www.nationalstrategy.uk/)
-- [UKGovCamp](https://www.ukgovcamp.com/) (Manchester, 16 January)
 
 You can also [download this poster](https://drive.google.com/file/d/1ZkA37iPO9NbALvxvNBA431fVpAAMKtwP/view?usp=drive_link) to put up in your office. If you do — please share a photo with us!
 
@@ -38,3 +38,7 @@ Finally, our next events are:
 
 - 27 January 2027, 6-7pm, at the Ministry of Justice in London: speakers to be announced soon. [You can register now!](https://luma.com/nskawzs5)
 - 28 January 2027, 5.30pm, TransformGov Talks Cymru at Digital Health and Care Wales in Cardiff, with Monika Swiatek (Public Health Wales), Joshua Hunt (Digital Health and Care Wales) and Tim Smith (Powys Teaching Health Board). [You can register now!](https://luma.com/37mhg0zv)
+
+Have an excellent festive season.
+
+The TransformGov Talks team.

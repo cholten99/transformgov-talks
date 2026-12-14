@@ -28,7 +28,7 @@ AUTOMATION_DIR = Path(__file__).parent
 EVENT = {
     "location": "the Ministry of Justice",
     "when": "last week",  # match when the thread actually goes out
-    "blog_url": "TODO",
+    "blog_url": "https://medium.com/@transformgovtalks/transformgov-talks-our-december-2026-london-event-6f045fc2955a",
     "youtube_url": "https://youtu.be/j66DuVim06Q",
     "youtube_title": "TransformGov Talks: December 2026",
     "youtube_thumb_url": "https://i.ytimg.com/vi/j66DuVim06Q/hqdefault.jpg",
@@ -42,13 +42,13 @@ EVENT = {
             "name": "Nick Dean",
             "org": "Civil Service Policy Profession Unit",
             "topic": "Policy making and AI: thinking about the future",
-            "photo": AUTOMATION_DIR / "2026-12-london" / "photos" / "2026-12-nick-dean.jpg",  # held back from images/ until speaker approval
+            "photo": AUTOMATION_DIR.parent / "images" / "2026-12-nick-dean.jpg",
         },
         {
             "name": "Camilla Pallesen",
             "org": "Cabinet Office",
-            "topic": "Shifting government from \"box-ticking consultations\" to participatory policymaking",
-            "photo": AUTOMATION_DIR / "2026-12-london" / "photos" / "2026-12-camilla-pallesen.jpg",  # held back from images/ until speaker approval
+            "topic": "Shifting government from 'box-ticking consultations' to participatory policymaking",
+            "photo": AUTOMATION_DIR.parent / "images" / "2026-12-camilla-pallesen.jpg",
         },
     ],
     # Optional posts straight after the intro (before the speakers): text, link, text.

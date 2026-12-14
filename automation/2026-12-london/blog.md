@@ -12,11 +12,11 @@ Hosted by Gavin Freeguard, Director, [State of the Future](https://sotf.org.uk/)
 
 Our first speaker was Nick Dean, Joint Head of the Civil Service Policy Profession Unit, on "Policy making and AI: thinking about the future".
 
-![Nick Dean](photos/2026-12-nick-dean.jpg)
+![Nick Dean](../../images/2026-12-nick-dean.jpg)
 
 That was followed by Camilla Pallesen, Head of Consultation and Public Participation, [Cabinet Office](https://www.gov.uk/government/organisations/cabinet-office), on "Shifting government from 'box-ticking consultations' to participatory policymaking".
 
-![Camilla Pallesen](photos/2026-12-camilla-pallesen.jpg)
+![Camilla Pallesen](../../images/2026-12-camilla-pallesen.jpg)
 
 If you weren't able to attend, you can catch up on the event in more detail:
 

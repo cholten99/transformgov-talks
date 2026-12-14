@@ -9,3 +9,5 @@
 - Gemini notes doc NOT shared (share_gemini_notes.py needs running at publication).
 - Previews: preview-bluesky.txt, preview-newsletter.html (dry-run).
 - Blog docx on TGT Drive carries a DRAFT line at top; rebuild/re-upload once links exist.
+
+2026-12-14: PUBLISHED (speaker approval). Remaining: video Unlisted -> Public in Studio, then run sync_youtube.py; Medium post; then blog_url into both scripts (+ previous_events.yml), Kit draft, Bluesky thread.

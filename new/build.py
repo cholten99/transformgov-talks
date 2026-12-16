@@ -7,9 +7,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 e = lambda s: html.escape(s, quote=True)
 
-NAV = [("Home", "/new/"), ("About", "/about.shtml"), ("Previous events", "/new/previous.html"),
+NAV = [("Home", "/new/"), ("About", "/new/about.html"), ("Previous events", "/new/previous.html"),
        ("Blog", "https://medium.com/@transformgovtalks"), ("Videos", "https://www.youtube.com/@TransformGovTalks"),
-       ("Audio", "https://sites.libsyn.com/534749"), ("Dashboard", "/dashboard.shtml")]
+       ("Audio", "https://sites.libsyn.com/534749"), ("Dashboard", "/new/dashboard.html")]
 SOC = [("Email", "mailto:transformgovtalks@gmail.com", "email"), ("Bluesky", "https://bsky.app/profile/transformgovtalks.bsky.social", "bluesky"),
        ("Facebook", "https://www.facebook.com/profile.php?id=61557565844725", "facebook"), ("LinkedIn", "https://www.linkedin.com/company/transformgov-talks/about/", "linkedin"),
        ("Mastodon", "https://mastodon.social/@transformgovtalks", "mastodon")]
@@ -76,7 +76,7 @@ def event_row(ev, thumbs=True):
     items = "".join(f"<li>{e(i)}</li>" for i in ev["items"])
     links = "".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{LABEL.get(k, k)}</a>' for k, u in ev.get("links", {}).items())
     pics = "".join(f'<img src="/images/{p}" alt="" loading="lazy">' for p in event_photos(ev)[:4]) if thumbs else ""
-    return f'<div class="ev"><div class="when"><b>{e(ev["month"])}</b><div class="pics">{pics}</div></div><div><ul>{items}</ul><div class="links">{links}</div></div></div>\n'
+    return f'<div class="ev"><div class="when"><b>{e(re.sub(r"\s*\([^)]*\)\s*$", "", ev["month"]))}</b><div class="pics">{pics}</div></div><div><ul>{items}</ul><div class="links">{links}</div></div></div>\n'
 
 # ---------------------------------------------------------------- home
 LONDON = '''<section class="up" aria-label="Next event"><div class="cal"><small>JAN</small><b>27</b><small>6pm</small></div>
@@ -114,4 +114,44 @@ PREV = f'''
  <p class="lead">{len(events)} events since October 2024, with the talks, blog posts, videos and podcasts. Newest first.</p>
 {body}'''
 open(os.path.join(HERE, "previous.html"), "w").write(page("Previous events · TransformGov Talks", "/new/previous.html", PREV))
-print("built", len(events), "events")
+
+# ---------------------------------------------------------------- about (people and text are read from ../about.shtml)
+src = open(os.path.join(ROOT, "about.shtml"), encoding="utf-8").read()
+strip = lambda t: re.sub(r"\s+", " ", t).strip()
+intro = src[src.index("About TransformGov Talks"):src.index("Who we are")]
+intro_ps = [strip(x) for x in re.findall(r"<p[^>]*>(.*?)</p>", intro, re.S)]
+cards = ""
+for art in re.findall(r"<article.*?</article>", src, re.S):
+    img = re.search(r'<img src="([^"]+)" alt="([^"]*)"', art)
+    name = strip(re.search(r"<h2[^>]*>(.*?)</h2>", art, re.S).group(1))
+    role = strip(re.search(r'<p class="[^"]*opacity-80[^"]*">(.*?)</p>', art, re.S).group(1))
+    body = art[art.index("</div>", art.index("opacity-80")) + 6:art.index("<!-- Links")]
+    paras = [strip(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r"<p[^>]*>(.*?)(?=</p>|<p|$)", body, re.S | re.I)]
+    paras = [x for x in paras if x]
+    links = "".join(f'<a href="{e(h.strip())}"{ext(h.strip())}><img src="{ic}" alt="">{lab}</a>'
+                    for h, ic, lab in re.findall(r'<a href="([^"]+)"[^>]*>\s*<img src="([^"]+)"[^>]*>\s*([^<]+?)\s*</a>', art))
+    cards += (f'<article class="person"><div class="who"><img src="{e(img.group(1))}" alt="{e(img.group(2))}"><div><h3>{e(name)}</h3><p>{e(role)}</p></div></div>'
+              + "".join(f"<p>{x}</p>" for x in paras) + f'<div class="plinks">{links}</div></article>\n')
+ABOUT = f'''
+ <h1>About TransformGov Talks</h1>
+ <p class="lead big">{intro_ps[0]}</p>
+ {"".join(f'<p class="lead">{x}</p>' for x in intro_ps[1:])}
+ <h2 class="sec">Who we are</h2>
+ <div class="people">{cards}</div>'''
+open(os.path.join(HERE, "about.html"), "w").write(page("About · TransformGov Talks", "/new/about.html", ABOUT))
+
+# ---------------------------------------------------------------- dashboard (sections and scripts are read from ../dashboard.shtml)
+dsrc = open(os.path.join(ROOT, "dashboard.shtml"), encoding="utf-8").read()
+mains = dsrc[dsrc.index("<main"):dsrc.index("</main>")]
+mains = mains[mains.index(">") + 1:]
+mains = re.sub(r"<section[^>]*>\s*<h1[^>]*>Dashboard</h1>\s*</section>", "", mains)      # our page has its own heading
+tail = dsrc[dsrc.index("</main>"):]
+scripts = "\n".join(re.findall(r"<script>.*?</script>", tail, re.S)).replace("34,108,87", "92,126,28")
+DASH = f'''
+ <h1>Dashboard</h1>
+ <p class="lead">Registrations, mailing list, YouTube and podcast numbers. Live data, same as the current dashboard.</p>
+ <div class="dash">{mains}</div>
+ <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+ {scripts}'''
+open(os.path.join(HERE, "dashboard.html"), "w").write(page("Dashboard · TransformGov Talks", "/new/dashboard.html", DASH))
+print("built", len(events), "events,", cards.count("<article"), "people")

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Dashboard · TransformGov Talks (layout preview)</title>
+<link rel="stylesheet" href="/new/new.css?v=1797384826"><link rel="icon" type="image/png" href="/images/logo.png"></head>
+<body><div class="wrap">
+<aside class="side">
+ <div class="bar"><a class="brand" href="/new/"><img src="/images/logo.png" alt="">TransformGov Talks</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-controls="panel" aria-expanded="false"><b></b><b></b><b></b></button></div>
+ <a class="brand" href="/new/"><img src="/images/logo.png" alt="">TransformGov Talks</a>
+ <div class="panel" id="panel" style="display:contents">
+  <nav class="menu" aria-label="Main"><a class="nav" href="/new/">Home</a><a class="nav" href="/new/about.html">About</a><a class="nav" href="/new/previous.html">Previous events</a><a class="nav" href="https://medium.com/@transformgovtalks" target=_blank rel=noopener>Blog</a><a class="nav" href="https://www.youtube.com/@TransformGovTalks" target=_blank rel=noopener>Videos</a><a class="nav" href="https://sites.libsyn.com/534749" target=_blank rel=noopener>Audio</a><a class="nav on" href="/new/dashboard.html">Dashboard</a></nav>
+  <a class="btn" href="https://transformgov-talks.ck.page/b6dac7cdd5" target="_blank" rel="noopener">Newsletter</a>
+  <a class="advert" href="https://www.ukgovcamp.com/" target="_blank" rel="noopener">
+   <img src="/new/ukgc27-logo.png" alt="The UKGovCamp 2027 logo: a blue and red fireball with a Manchester worker bee in the middle.">
+   <span><b>UKGovCamp 2027</b><small>Saturday 16 January, Manchester Central</small><u>Find out more</u></span></a>
+  <div class="grow"></div>
+  <ul class="soc"><li><a href="mailto:transformgovtalks@gmail.com" aria-label="Email"><img src="/images/icons/email.svg" alt=""></a></li><li><a href="https://bsky.app/profile/transformgovtalks.bsky.social" aria-label="Bluesky" target=_blank rel=noopener><img src="/images/icons/bluesky.svg" alt=""></a></li><li><a href="https://www.facebook.com/profile.php?id=61557565844725" aria-label="Facebook" target=_blank rel=noopener><img src="/images/icons/facebook.svg" alt=""></a></li><li><a href="https://www.linkedin.com/company/transformgov-talks/about/" aria-label="LinkedIn" target=_blank rel=noopener><img src="/images/icons/linkedin.svg" alt=""></a></li><li><a href="https://mastodon.social/@transformgovtalks" aria-label="Mastodon" target=_blank rel=noopener><img src="/images/icons/mastodon.svg" alt=""></a></li></ul>
+ </div>
+</aside>
+<main>
+ <div class="preview">Layout preview. This isn't the live site: <a href="/">go to the current page</a>.</div>
+
+ <h1>Dashboard</h1>
+ <p class="lead">Registrations, mailing list, YouTube and podcast numbers. Live data, same as the current dashboard.</p>
+ <div class="dash">
+
+        
+
+        <section class="p-6 md:p-8 rounded-2xl tg-bg-cell shadow">
+          <h2 class="text-2xl font-extrabold mb-4">Registrations</h2>
+
+          <div class="flex flex-wrap gap-6 mb-6">
+            <div class="rounded-xl bg-white/70 px-6 py-4 shadow text-center min-w-[120px]">
+              <p class="text-4xl font-black" id="reg-stat-unique">—</p>
+              <p class="text-sm opacity-70 mt-1">Total unique registrants</p>
+            </div>
+            <div class="rounded-xl bg-white/70 px-6 py-4 shadow text-center min-w-[120px]">
+              <p class="text-4xl font-black" id="reg-stat-inperson">—</p>
+              <p class="text-sm opacity-70 mt-1">In-person (all time)</p>
+            </div>
+            <div class="rounded-xl bg-white/70 px-6 py-4 shadow text-center min-w-[120px]">
+              <p class="text-4xl font-black" id="reg-stat-online">—</p>
+              <p class="text-sm opacity-70 mt-1">Online (all time)</p>
+            </div>
+          </div>
+
+          <div class="relative mb-6" style="height:340px">
+            <canvas id="reg-chart"></canvas>
+          </div>
+          <p id="reg-chart-error" class="text-red-600 text-sm mt-2 hidden"></p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-black/10 text-left opacity-60">
+                  <th class="py-2 pr-3 font-semibold">Date</th>
+                  <th class="py-2 pr-3 font-semibold">Event</th>
+                  <th class="py-2 pr-2 text-right font-semibold">In-person</th>
+                  <th class="py-2 pr-2 text-right font-semibold">Online</th>
+                  <th class="py-2 pr-2 text-right font-semibold">Total</th>
+                  <th class="py-2 pr-2 text-right font-semibold">New unique</th>
+                  <th class="py-2 text-right font-semibold">Cum. unique</th>
+                </tr>
+              </thead>
+              <tbody id="reg-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="p-6 md:p-8 rounded-2xl tg-bg-cell shadow">
+          <h2 class="text-2xl font-extrabold mb-4">Mailing List</h2>
+
+          <div id="stats-row" class="flex flex-wrap gap-6 mb-6">
+            <div class="rounded-xl bg-white/70 px-6 py-4 shadow text-center min-w-[120px]">
+              <p class="text-4xl font-black" id="stat-total">—</p>
+              <p class="text-sm opacity-70 mt-1">Total subscribers</p>
+            </div>
+            <div class="rounded-xl bg-white/70 px-6 py-4 shadow text-center min-w-[120px]">
+              <p class="text-4xl font-black" id="stat-month">—</p>
+              <p class="text-sm opacity-70 mt-1">New this month</p>
+            </div>
+          </div>
+
+          <div class="relative" style="height:320px">
+            <canvas id="subscribers-chart"></canvas>
+          </div>
+          <p id="chart-error" class="text-red-600 text-sm mt-2 hidden"></p>
+        </section>
+
+        <section class="p-6 md:p-8 rounded-2xl tg-bg-cell shadow">
+          <h2 class="text-2xl font-extrabold mb-4">YouTube</h2>
+
+          <div class="flex flex-wrap gap-6 mb-6">
+            <div class="rounded-xl bg-white/70 px-6 py-4 shadow text-center min-w-[120px]">
+              <p class="text-4xl font-black" id="yt-stat-views">—</p>
+              <p class="text-sm opacity-70 mt-1">Total views</p>
+            </div>
+            <div class="rounded-xl bg-white/70 px-6 py-4 shadow text-center min-w-[120px]">
+              <p class="text-4xl font-black" id="yt-stat-videos">—</p>
+              <p class="text-sm opacity-70 mt-1">Videos</p>
+            </div>
+          </div>
+
+          <div class="relative mb-6" style="height:320px">
+            <canvas id="youtube-chart"></canvas>
+          </div>
+          <p id="yt-chart-error" class="text-red-600 text-sm mt-2 hidden"></p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-black/10 text-left opacity-60">
+                  <th class="py-2 pr-4 font-semibold">Date</th>
+                  <th class="py-2 pr-4 font-semibold">Title</th>
+                  <th class="py-2 text-right font-semibold">Views</th>
+                </tr>
+              </thead>
+              <tbody id="yt-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+      <section class="p-6 md:p-8 rounded-2xl tg-bg-cell shadow">
+        <h2 class="text-2xl font-extrabold mb-4">Podcast Downloads</h2>
+
+        <div class="flex flex-wrap gap-6 mb-6">
+          <div class="rounded-xl bg-white/70 px-6 py-4 shadow text-center min-w-[120px]">
+            <p class="text-4xl font-black" id="pod-stat-total">—</p>
+            <p class="text-sm opacity-70 mt-1">Total downloads</p>
+          </div>
+          <div class="rounded-xl bg-white/70 px-6 py-4 shadow text-center min-w-[120px]">
+            <p class="text-4xl font-black" id="pod-stat-eps">—</p>
+            <p class="text-sm opacity-70 mt-1">Episodes</p>
+          </div>
+        </div>
+
+        <div class="relative mb-6" style="height:320px">
+          <canvas id="podcast-chart"></canvas>
+        </div>
+        <p id="pod-chart-error" class="text-red-600 text-sm mt-2 hidden"></p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-black/10 text-left opacity-60">
+                <th class="py-2 pr-4 font-semibold">Date</th>
+                <th class="py-2 pr-4 font-semibold">Episode</th>
+                <th class="py-2 text-right font-semibold">Downloads</th>
+              </tr>
+            </thead>
+            <tbody id="pod-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="p-6 md:p-8 rounded-2xl tg-bg-cell shadow">
+        <h2 class="text-2xl font-extrabold mb-4">How people heard about us</h2>
+        <p class="text-sm opacity-70 mb-4" id="heard-about-subtitle">Most recent event</p>
+
+        <div class="relative mb-2" style="height:300px">
+          <canvas id="heard-about-chart"></canvas>
+        </div>
+        <p id="heard-about-chart-error" class="text-red-600 text-sm mt-2 hidden"></p>
+      </section>
+      </div>
+ <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+ <script>
+    (async () => {
+      const errEl = document.getElementById("chart-error");
+      try {
+        const resp = await fetch("/data/subscribers.json");
+        if (!resp.ok) throw new Error(`API returned ${resp.status}`);
+        const data = await resp.json();
+
+        const labels   = data.map(d => d.month);
+        const newSubs  = data.map(d => d.new);
+        const totals   = data.map(d => d.total);
+
+        document.getElementById("stat-total").textContent = totals.at(-1) ?? "—";
+        const thisMonth = new Date().toISOString().slice(0, 7);
+        const thisRow   = data.find(d => d.month === thisMonth);
+        document.getElementById("stat-month").textContent = thisRow ? thisRow.new : 0;
+
+        const ctx = document.getElementById("subscribers-chart").getContext("2d");
+        new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "New subscribers",
+                data: newSubs,
+                backgroundColor: "rgba(92,126,28,0.75)",
+                borderColor: "rgba(92,126,28,1)",
+                borderWidth: 1,
+                order: 2,
+              },
+              {
+                label: "Cumulative total",
+                data: totals,
+                type: "line",
+                borderColor: "rgba(92,126,28,1)",
+                backgroundColor: "rgba(92,126,28,0.1)",
+                borderWidth: 2,
+                pointRadius: 3,
+                fill: false,
+                tension: 0.3,
+                order: 1,
+                yAxisID: "y2",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { position: "top" },
+              tooltip: { callbacks: { title: items => items[0].label } },
+            },
+            scales: {
+              x: { grid: { display: false } },
+              y:  { title: { display: true, text: "New subscribers" }, beginAtZero: true },
+              y2: { title: { display: true, text: "Cumulative" }, position: "right", beginAtZero: true, grid: { drawOnChartArea: false } },
+            },
+          },
+        });
+      } catch (err) {
+        errEl.textContent = "Could not load chart data: " + err.message;
+        errEl.classList.remove("hidden");
+      }
+    })();
+
+    (async () => {
+      const errEl = document.getElementById("yt-chart-error");
+      try {
+        const resp = await fetch("/data/videos.json");
+        if (!resp.ok) throw new Error(`API returned ${resp.status}`);
+        const data = await resp.json();
+
+        const totalViews = data.reduce((sum, v) => sum + v.view_count, 0);
+        document.getElementById("yt-stat-views").textContent = totalViews.toLocaleString();
+        document.getElementById("yt-stat-videos").textContent = data.length;
+
+        // Chart: bar = views per video, line = cumulative views
+        const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        const labels = data.map(v => {
+          const d = new Date(v.published_at);
+          return MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear();
+        });
+
+        const ctx = document.getElementById("youtube-chart").getContext("2d");
+        new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Views",
+                data: data.map(v => v.view_count),
+                backgroundColor: "rgba(92,126,28,0.75)",
+                borderColor: "rgba(92,126,28,1)",
+                borderWidth: 1,
+                order: 2,
+              },
+              {
+                label: "Cumulative views",
+                data: data.map(v => v.cumulative_views),
+                type: "line",
+                borderColor: "rgba(92,126,28,1)",
+                backgroundColor: "rgba(92,126,28,0.1)",
+                borderWidth: 2,
+                pointRadius: 3,
+                fill: false,
+                tension: 0.3,
+                order: 1,
+                yAxisID: "y2",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { position: "top" },
+              tooltip: {
+                callbacks: {
+                  title: items => data[items[0].dataIndex].title,
+                },
+              },
+            },
+            scales: {
+              x: { grid: { display: false } },
+              y:  { title: { display: true, text: "Views" }, beginAtZero: true },
+              y2: { title: { display: true, text: "Cumulative" }, position: "right", beginAtZero: true, grid: { drawOnChartArea: false } },
+            },
+          },
+        });
+
+        // Table: newest first — top 2 visible, rest under twisty
+        const videos = [...data].reverse();
+        const tbody = document.getElementById("yt-table-body");
+
+        function makeRow(v) {
+          const d = new Date(v.published_at);
+          const dateStr = d.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+          const tr = document.createElement("tr");
+          tr.className = "border-b border-black/5 hover:bg-black/5";
+          tr.innerHTML = `
+            <td class="py-2 pr-4 opacity-60 whitespace-nowrap">${dateStr}</td>
+            <td class="py-2 pr-4">
+              <a href="https://www.youtube.com/watch?v=${v.video_id}"
+                 target="_blank" rel="noopener"
+                 class="hover:underline">${v.title}</a>
+            </td>
+            <td class="py-2 text-right font-mono">${v.view_count.toLocaleString()}</td>
+          `;
+          return tr;
+        }
+
+        videos.slice(0, 2).forEach(v => tbody.appendChild(makeRow(v)));
+
+        if (videos.length > 2) {
+          const rest = videos.slice(2);
+          const hiddenRows = rest.map(v => {
+            const tr = makeRow(v);
+            tr.classList.add("hidden");
+            tbody.appendChild(tr);
+            return tr;
+          });
+          const toggleRow = document.createElement("tr");
+          toggleRow.innerHTML = `<td colspan="3" class="pt-1 pb-2">
+            <button class="text-sm opacity-60 hover:opacity-100 py-1 cursor-pointer bg-transparent border-0 p-0" id="yt-toggle">
+              ▶ Show ${rest.length} more videos
+            </button></td>`;
+          tbody.appendChild(toggleRow);
+          let ytExpanded = false;
+          toggleRow.querySelector("#yt-toggle").addEventListener("click", () => {
+            ytExpanded = !ytExpanded;
+            hiddenRows.forEach(tr => tr.classList.toggle("hidden", !ytExpanded));
+            toggleRow.querySelector("#yt-toggle").textContent =
+              ytExpanded ? `▼ Show fewer videos` : `▶ Show ${rest.length} more videos`;
+          });
+        }
+      } catch (err) {
+        errEl.textContent = "Could not load YouTube data: " + err.message;
+        errEl.classList.remove("hidden");
+      }
+    })();
+
+  (async () => {
+    const errEl = document.getElementById("pod-chart-error");
+    try {
+      const resp = await fetch("/data/libsyn.json");
+      if (!resp.ok) throw new Error(`API returned ${resp.status}`);
+      const data = await resp.json();
+
+      const totalDl = data.reduce((s, e) => s + e.downloads, 0);
+      document.getElementById("pod-stat-total").textContent = totalDl.toLocaleString();
+      document.getElementById("pod-stat-eps").textContent   = data.length;
+
+      const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const labels = data.map(e => {
+        const d = new Date(e.release_date);
+        return MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear();
+      });
+
+      const ctx = document.getElementById("podcast-chart").getContext("2d");
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Downloads",
+              data: data.map(e => e.downloads),
+              backgroundColor: "rgba(92,126,28,0.75)",
+              borderColor: "rgba(92,126,28,1)",
+              borderWidth: 1,
+              order: 2,
+            },
+            {
+              label: "Cumulative downloads",
+              data: data.map(e => e.cumulative),
+              type: "line",
+              borderColor: "rgba(92,126,28,1)",
+              backgroundColor: "rgba(92,126,28,0.1)",
+              borderWidth: 2,
+              pointRadius: 3,
+              fill: false,
+              tension: 0.3,
+              order: 1,
+              yAxisID: "y2",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "top" },
+            tooltip: {
+              callbacks: { title: items => data[items[0].dataIndex].title },
+            },
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y:  { title: { display: true, text: "Downloads" }, beginAtZero: true },
+            y2: { title: { display: true, text: "Cumulative" }, position: "right", beginAtZero: true, grid: { drawOnChartArea: false } },
+          },
+        },
+      });
+
+      // Table: newest first, top 2 visible, rest under twisty
+      const episodes = [...data].reverse();
+      const tbody = document.getElementById("pod-table-body");
+
+      function makePodRow(e) {
+        const d = new Date(e.release_date);
+        const dateStr = d.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-black/5 hover:bg-black/5";
+        tr.innerHTML = `
+          <td class="py-2 pr-4 opacity-60 whitespace-nowrap">${dateStr}</td>
+          <td class="py-2 pr-4">${e.title}</td>
+          <td class="py-2 text-right font-mono">${e.downloads}</td>
+        `;
+        return tr;
+      }
+
+      episodes.slice(0, 2).forEach(e => tbody.appendChild(makePodRow(e)));
+
+      if (episodes.length > 2) {
+        const rest = episodes.slice(2);
+        const hiddenRows = rest.map(e => {
+          const tr = makePodRow(e);
+          tr.classList.add("hidden");
+          tbody.appendChild(tr);
+          return tr;
+        });
+        const toggleRow = document.createElement("tr");
+        toggleRow.innerHTML = `<td colspan="3" class="pt-1 pb-2">
+          <button class="text-sm opacity-60 hover:opacity-100 py-1 cursor-pointer bg-transparent border-0 p-0" id="pod-toggle">
+            ▶ Show ${rest.length} more episodes
+          </button></td>`;
+        tbody.appendChild(toggleRow);
+        let podExpanded = false;
+        toggleRow.querySelector("#pod-toggle").addEventListener("click", () => {
+          podExpanded = !podExpanded;
+          hiddenRows.forEach(tr => tr.classList.toggle("hidden", !podExpanded));
+          toggleRow.querySelector("#pod-toggle").textContent =
+            podExpanded ? `▼ Show fewer episodes` : `▶ Show ${rest.length} more episodes`;
+        });
+      }
+    } catch (err) {
+      errEl.textContent = "Could not load podcast data: " + err.message;
+      errEl.classList.remove("hidden");
+    }
+  })();
+
+  (async () => {
+    const errEl = document.getElementById("reg-chart-error");
+    try {
+      const resp = await fetch("/data/luma.json");
+      if (!resp.ok) throw new Error(`API returned ${resp.status}`);
+      const data = await resp.json();
+
+      const totalUnique   = data.length ? data[data.length - 1].cumulative_unique : 0;
+      const totalInPerson = data.reduce((s, e) => s + e.in_person, 0);
+      const totalOnline   = data.reduce((s, e) => s + e.online,    0);
+      document.getElementById("reg-stat-unique").textContent   = totalUnique.toLocaleString();
+      document.getElementById("reg-stat-inperson").textContent = totalInPerson.toLocaleString();
+      document.getElementById("reg-stat-online").textContent   = totalOnline.toLocaleString();
+
+      const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const labels = data.map(e => {
+        const d = new Date(e.event_date);
+        return MONTHS[d.getUTCMonth()] + " " + String(d.getUTCFullYear()).slice(2);
+      });
+
+      const ctx = document.getElementById("reg-chart").getContext("2d");
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "In-person",
+              data: data.map(e => e.in_person),
+              backgroundColor: "rgba(92,126,28,0.85)",
+              stack: "reg",
+              order: 2,
+            },
+            {
+              label: "Online",
+              data: data.map(e => e.online),
+              backgroundColor: "rgba(92,126,28,0.38)",
+              stack: "reg",
+              order: 2,
+            },
+            {
+              label: "Cumulative unique",
+              data: data.map(e => e.cumulative_unique),
+              type: "line",
+              borderColor: "rgba(180,100,30,1)",
+              backgroundColor: "rgba(180,100,30,0.08)",
+              borderWidth: 2,
+              pointRadius: 3,
+              fill: false,
+              tension: 0.3,
+              order: 1,
+              yAxisID: "y2",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "top" },
+            tooltip: {
+              callbacks: {
+                title: items => data[items[0].dataIndex].event_name,
+                afterBody: items => {
+                  const e = data[items[0].dataIndex];
+                  return [`New unique: ${e.new_unique}`, `Total: ${e.total}`];
+                },
+              },
+            },
+          },
+          scales: {
+            x:  { stacked: true, grid: { display: false } },
+            y:  { stacked: true, title: { display: true, text: "Registrations" }, beginAtZero: true },
+            y2: { title: { display: true, text: "Cumulative unique" }, position: "right", beginAtZero: true, grid: { drawOnChartArea: false } },
+          },
+        },
+      });
+
+      // Table — newest first
+      const events = [...data].reverse();
+      const tbody = document.getElementById("reg-table-body");
+
+      function makeRegRow(e) {
+        const d = new Date(e.event_date);
+        const ds = d.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-black/5 hover:bg-black/5";
+        tr.innerHTML = `
+          <td class="py-2 pr-3 opacity-60 whitespace-nowrap">${ds}</td>
+          <td class="py-2 pr-3">${e.event_name}</td>
+          <td class="py-2 pr-2 text-right font-mono">${e.in_person}</td>
+          <td class="py-2 pr-2 text-right font-mono">${e.online}</td>
+          <td class="py-2 pr-2 text-right font-mono font-semibold">${e.total}</td>
+          <td class="py-2 pr-2 text-right font-mono">${e.new_unique}</td>
+          <td class="py-2 text-right font-mono">${e.cumulative_unique}</td>
+        `;
+        return tr;
+      }
+
+      events.slice(0, 3).forEach(e => tbody.appendChild(makeRegRow(e)));
+
+      if (events.length > 3) {
+        const rest = events.slice(3);
+        const hiddenRows = rest.map(e => {
+          const tr = makeRegRow(e);
+          tr.classList.add("hidden");
+          tbody.appendChild(tr);
+          return tr;
+        });
+        const toggleRow = document.createElement("tr");
+        toggleRow.innerHTML = `<td colspan="7" class="pt-1 pb-2">
+          <button class="text-sm opacity-60 hover:opacity-100 py-1 cursor-pointer bg-transparent border-0 p-0" id="reg-toggle">
+            ▶ Show ${rest.length} more events
+          </button></td>`;
+        tbody.appendChild(toggleRow);
+        let regExpanded = false;
+        toggleRow.querySelector("#reg-toggle").addEventListener("click", () => {
+          regExpanded = !regExpanded;
+          hiddenRows.forEach(tr => tr.classList.toggle("hidden", !regExpanded));
+          toggleRow.querySelector("#reg-toggle").textContent =
+            regExpanded ? `▼ Show fewer events` : `▶ Show ${rest.length} more events`;
+        });
+      }
+    } catch (err) {
+      errEl.textContent = "Could not load registrations data: " + err.message;
+      errEl.classList.remove("hidden");
+    }
+  })();
+
+  (async () => {
+    const errEl = document.getElementById("heard-about-chart-error");
+    try {
+      const resp = await fetch("/data/luma_heard_about.json");
+      if (!resp.ok) throw new Error(`API returned ${resp.status}`);
+      const data = await resp.json();
+      if (!data.length) throw new Error("no events recorded yet");
+
+      const latest = data[data.length - 1];
+      document.getElementById("heard-about-subtitle").textContent =
+        `Most recent event: ${latest.event_name}`;
+
+      // Coarse keyword-based bucketing of free-text survey answers — not
+      // exact classification, just enough to spot broad trends at a glance.
+      const BUCKETS = [
+        ["Luma",               a => a.includes("luma")],
+        ["LinkedIn",           a => a.includes("linkedin") || a.includes("linked in")],
+        ["Word of mouth",      a => a.includes("word of mouth")],
+        ["Organiser",          a => a.includes("organiser") || a.includes("organizer")],
+        ["Returning attendee", a => a.includes("previous") || a.includes("been before") || a.includes("regular")],
+      ];
+      const counts = Object.fromEntries(BUCKETS.map(([label]) => [label, 0]));
+      counts["Other / personal mention"] = 0;
+
+      for (const raw of latest.answers) {
+        const a = raw.toLowerCase();
+        const bucket = BUCKETS.find(([, test]) => test(a));
+        counts[bucket ? bucket[0] : "Other / personal mention"]++;
+      }
+
+      const labels = Object.keys(counts);
+      const ctx = document.getElementById("heard-about-chart").getContext("2d");
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Responses",
+            data: labels.map(l => counts[l]),
+            backgroundColor: "rgba(92,126,28,0.85)",
+          }],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true, ticks: { precision: 0 } } },
+        },
+      });
+    } catch (err) {
+      errEl.textContent = "Could not load heard-about data: " + err.message;
+      errEl.classList.remove("hidden");
+    }
+  })();
+    </script>
+ <footer><ul><li><a href="https://transforgov-talks.myspreadshop.co.uk/all" target="_blank" rel="noopener">Merch</a></li><li><a href="mailto:transformgovtalks@gmail.com">Volunteer</a></li><li><a href="https://www.transformgov.org.uk/resources/poster.pdf" target="_blank" rel="noopener">Download a poster</a></li><li><a href="/coc.shtml">Code of Conduct</a></li><li><a href="/privacy.shtml">Privacy Policy</a></li><li><a href="/inclusion.shtml">Inclusion Statement</a></li></ul>
+ <p>© <span id="year"></span> TransformGov Talks · Made with 🍕 &amp; good people!</p></footer>
+</main></div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+(()=>{const b=document.getElementById('burger'),p=document.getElementById('panel'),m=matchMedia('(max-width:960px)');
+function sync(){if(m.matches){p.style.display='';p.classList.remove('open');b.setAttribute('aria-expanded','false')}else{p.style.display='contents'}}
+b.addEventListener('click',()=>{const o=p.classList.toggle('open');b.setAttribute('aria-expanded',String(o))});
+m.addEventListener('change',sync);sync()})();
+</script></body></html>

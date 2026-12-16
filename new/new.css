@@ -61,3 +61,25 @@ footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 1
 .spk{margin:6px 0 8px;padding-left:1.1em;font-size:16px}
 h2.year{margin:34px 0 4px;font-size:28px;color:var(--muted)}
 @media (max-width:960px){.ev{grid-template-columns:1fr;gap:8px}.ev .when{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ev .when b{margin:0}}
+
+/* About */
+.lead.big{font-size:24px;font-weight:600}
+.people{align-items:start;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.person{background:var(--cell);border-radius:24px;padding:24px;font-size:16px}.person p{margin:0 0 10px}
+.person .who{display:flex;gap:16px;align-items:center;margin-bottom:14px}.person .who img{width:88px;height:88px;border-radius:20px;object-fit:cover;background:#ddd;flex:none}
+.person h3{margin:0;font-size:22px;line-height:1.15}.person .who p{margin:2px 0 0;color:var(--muted);font-weight:600}
+.plinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.plinks a{display:inline-flex;gap:6px;align-items:center;background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;text-decoration:none}.plinks a:hover{background:var(--mint)}.plinks img{width:16px;height:16px}
+@media (max-width:960px){.people{grid-template-columns:1fr}.lead.big{font-size:20px}}
+/* Dashboard: the few utility classes the existing dashboard markup and scripts use */
+.dash{display:flex;flex-direction:column;gap:20px}.dash section{background:var(--cell);border-radius:24px;padding:28px}
+.dash .hidden{display:none}.dash .flex{display:flex}.dash .flex-wrap{flex-wrap:wrap}.dash .gap-6{gap:18px}.dash .relative{position:relative}
+.dash .mb-1{margin-bottom:4px}.dash .mb-2{margin-bottom:8px}.dash .mb-4{margin-bottom:16px}.dash .mb-6{margin-bottom:24px}.dash .mt-1{margin-top:4px}.dash .mt-2{margin-top:8px}
+.dash h2{margin:0 0 16px;font-size:26px}.dash .text-2xl{font-size:26px}.dash .text-4xl{font-size:38px;line-height:1.1}.dash .font-black{font-weight:900}
+.dash .text-sm{font-size:14px}.dash .opacity-70{opacity:.7}.dash .opacity-60{opacity:.6}.dash .text-center{text-align:center}.dash .text-right{text-align:right}.dash .text-left{text-align:left}
+.dash .rounded-xl{border-radius:18px}.dash .bg-white\/70{background:#fff}.dash .px-6{padding-left:24px;padding-right:24px}.dash .py-4{padding-top:16px;padding-bottom:16px}.dash .min-w-\[120px\]{min-width:120px}
+.dash .text-red-600{color:#c0392b}.dash .overflow-x-auto{overflow-x:auto}.dash table{width:100%;border-collapse:collapse}.dash .border-collapse{border-collapse:collapse}
+.dash .border-b{border-bottom:1px solid #dde7c4}.dash .whitespace-nowrap{white-space:nowrap}.dash .font-mono{font-family:ui-monospace,monospace}.dash .font-semibold{font-weight:600}
+.dash .py-2{padding-top:9px;padding-bottom:9px}.dash .pr-2{padding-right:8px}.dash .pr-3{padding-right:12px}.dash .pr-4{padding-right:16px}.dash .pt-1{padding-top:4px}.dash .pb-2{padding-bottom:8px}.dash .py-1{padding-top:4px;padding-bottom:4px}
+.dash .hover\:bg-black\/5:hover{background:rgba(0,0,0,.04)}.dash .hover\:underline:hover{text-decoration:underline}.dash .hover\:opacity-100:hover{opacity:1}
+.dash button{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:14px;color:inherit}.dash canvas{max-width:100%}
+.dash .stat-wrap,.dash [id$="stats-row"]{display:flex}

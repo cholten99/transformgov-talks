@@ -2,6 +2,7 @@
 Second go at the TGT website
 
 ## /new/ (layout preview)
-`new/` is a design preview of the home page in a sidebar layout (transformgov.org.uk/new/). It is not linked from the
-live site and is marked noindex. It is hand-written, not generated: the next event, notices and the three recent events
-were copied from `index.shtml` and `previous_events.yml` on 2026-12-16, so they will go stale. Delete the folder to remove it.
+`new/` is a design preview in a sidebar layout (transformgov.org.uk/new/ and /new/previous.html). It is not linked from the
+live site and is marked noindex. `python3 new/build.py` writes both pages from `previous_events.yml`; the next-event cards
+(London, Cymru), notices and the GovCamp advert are written out in `new/build.py` and were copied on 2026-12-16, so edit
+them there. Delete the `new/` folder to remove it.

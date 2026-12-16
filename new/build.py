@@ -111,7 +111,7 @@ for ev in events:
     body += event_row(ev)
 PREV = f'''
  <h1>Previous events</h1>
- <p class="lead">{len(events)} events since October 2024, with the talks, blog posts, videos and podcasts. Newest first.</p>
+ <p class="lead">{len(events)} events since October 2024, with the talks, blog posts, videos and podcasts.</p>
 {body}'''
 open(os.path.join(HERE, "previous.html"), "w").write(page("Previous events · TransformGov Talks", "/new/previous.html", PREV))
 
@@ -120,7 +120,7 @@ src = open(os.path.join(ROOT, "about.shtml"), encoding="utf-8").read()
 strip = lambda t: re.sub(r"\s+", " ", t).strip()
 intro = src[src.index("About TransformGov Talks"):src.index("Who we are")]
 intro_ps = [strip(x) for x in re.findall(r"<p[^>]*>(.*?)</p>", intro, re.S)]
-cards = ""
+cardlist = []
 for art in re.findall(r"<article.*?</article>", src, re.S):
     img = re.search(r'<img src="([^"]+)" alt="([^"]*)"', art)
     name = strip(re.search(r"<h2[^>]*>(.*?)</h2>", art, re.S).group(1))
@@ -130,8 +130,13 @@ for art in re.findall(r"<article.*?</article>", src, re.S):
     paras = [x for x in paras if x]
     links = "".join(f'<a href="{e(h.strip())}"{ext(h.strip())}><img src="{ic}" alt="">{lab}</a>'
                     for h, ic, lab in re.findall(r'<a href="([^"]+)"[^>]*>\s*<img src="([^"]+)"[^>]*>\s*([^<]+?)\s*</a>', art))
-    cards += (f'<article class="person"><div class="who"><img src="{e(img.group(1))}" alt="{e(img.group(2))}"><div><h3>{e(name)}</h3><p>{e(role)}</p></div></div>'
-              + "".join(f"<p>{x}</p>" for x in paras) + f'<div class="plinks">{links}</div></article>\n')
+    cardlist.append((name, f'<article class="person"><div class="who"><img src="{e(img.group(1))}" alt="{e(img.group(2))}"><div><h3>{e(name)}</h3><p>{e(role)}</p></div></div>'
+              + "".join(f"<p>{x}</p>" for x in paras) + f'<div class="plinks">{links}</div></article>\n'))
+# order on this page: Jeffrey and Linda swapped relative to the live About page
+names = [n for n, _ in cardlist]
+i, j = (next(k for k, n in enumerate(names) if n.startswith(w)) for w in ("Jeffrey", "Linda"))
+cardlist[i], cardlist[j] = cardlist[j], cardlist[i]
+cards = "".join(h for _, h in cardlist)
 ABOUT = f'''
  <h1>About TransformGov Talks</h1>
  <p class="lead big">{intro_ps[0]}</p>

@@ -81,7 +81,7 @@ def event_row(ev, thumbs=True):
 # ---------------------------------------------------------------- home
 LONDON = '''<section class="up" aria-label="Next event"><div class="cal"><small>JAN</small><b>27</b><small>6pm</small></div>
   <div><h2>Our January London event</h2><p>Presentations hosted by <b>State of the Future</b>. Two exciting speakers to be announced soon!</p><p>Streamed <a href="https://meet.google.com/uxj-ckeb-vpr" target="_blank" rel="noopener">here</a>, followed by pizza, drinks and an opportunity to meet fellow government transformers.</p></div>
-  <a class="btn" href="https://luma.com/4pwpi726" target="_blank" rel="noopener">Register now!</a></section>'''
+  <a class="btn" href="https://luma.com/nskawzs5" target="_blank" rel="noopener">Register now!</a></section>'''
 CYMRU = '''<section class="up" aria-label="Next event, Cardiff"><div class="cal"><small>JAN</small><b>28</b><small>5:30pm</small></div>
   <div><h2>TransformGov Talks Cymru, Cardiff</h2><p>Hosted by <a href="https://www.transform.wales/" target="_blank" rel="noopener">Transform Wales</a> at Digital Health and Care Wales, 21 Cowbridge Rd E. Three professionals working in or with government in Wales, then Q&amp;A, networking and pizza.</p>
   <ul class="spk"><li><b>Monika Swiatek</b>, Principal Service Designer at Public Health Wales</li><li><b>Joshua Hunt</b>, Head of Agile Delivery (Community and Mental Health) at Digital Health and Care Wales</li><li><b>Tim Smith</b>, Business manager for Powys Living Well Service at Powys Teaching Health Board</li></ul>

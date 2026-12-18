@@ -45,7 +45,7 @@ MP3 `TGT_Wales_<Month>_<Year>.mp3`, dashboard `TGT Cymru <Month> <Year>`.
 | C. Photos | from the Mac's Downloads (`ssh macair-new`) or Dave's email → resize to 1200px wide **and re-save without EXIF** (phone photos carry GPS) → `images/<YYYY-MM>-<first>-<last>.jpg` (the newsletter needs public image URLs) | nothing |
 | D. Guest CSV → Kit + dashboard | `scp` the CSV into `private/` (chmod 600) → `sync_luma.py` → add opt-ins to Kit (item 10) → `sync_kit.py` → **delete the CSV** (it holds guests' details; everything needed is now in `data/` and Kit) | nothing |
 | E. Next event info | find the next event via Luma's `events-hosting` API (item 9), then read its page's `__NEXT_DATA__` | nothing |
-| F. Website: next-event section | update `index.shtml`, **confirm the live-stream link each time** (don't assume unchanged) | E |
+| F. Website: next-event section | update `index.shtml`, **confirm the live-stream link each time** (don't assume unchanged). **Then check every Register button's link on the LIVE page** (see "Checking the front-page Register links" below). Dec 2026 gap: the heading and text were swapped to January but the button still pointed at the December Luma page for 4 days | E |
 | G. Website: front-page "latest video" | update the embed | A1 (below) only |
 | H. Website: Related events / parish notices strip | `index.shtml` has its own hardcoded "Related events:" strip, **separate from the blog/newsletter copy's parish notices list** — keep both in sync manually. Gap found 2026-10-01: Dave dropped a stale "GovCamp Scotland" entry from the blog copy (already passed) but the website strip still had it — two different places, easy to update one and forget the other. | parish notices confirmation |
 
@@ -405,6 +405,32 @@ a manual export.
 `https://drive.google.com/file/d/1ZkA37iPO9NbALvxvNBA431fVpAAMKtwP/view`,
 and it appears in previous round-up broadcasts in Kit
 (`GET /v4/broadcasts/<id>`).
+
+### Checking the front-page Register links (do this after editing `index.shtml`)
+
+**Gap found 2026-12-18:** the December post-event run swapped the front page's
+next-event block to January but left the Register button on the December
+Luma page (`4pwpi726`) for four days. The replacement script cut from the
+`<h2>` to the *first* `</a>` after it, which is the "streamed here" link in
+the paragraph, not the button. The only check was `grep -c` for a couple of
+strings, which cannot see a link target.
+
+- Don't splice by "up to the first `</a>`". Replace the whole card (between the
+  `<aside>`'s first `<section ...>` and its `</section>`), or edit by hand.
+- The check that would have caught it: every Luma link on the live page must be
+  the slug of an event in the host's `events-hosting` list (item 9) and must
+  not be a past event:
+
+  ```bash
+  curl -s https://www.transformgov.org.uk/ | grep -o 'luma.com/[a-z0-9]*' | sort | uniq -c
+  curl -s "https://api.lu.ma/user/profile/events-hosting?user_api_id=usr-PrqB1ALWQZqRVBR" \
+    | python3 -c "import json,sys; [print(e['event']['start_at'][:10], e['event']['name'], e['event']['url']) for e in json.load(sys.stdin)['entries']]"
+  ```
+  Every slug in the first list should appear in the second (upcoming events only).
+  Also check the `/new/` preview (`new/build.py`, `new/index.html`) carries the
+  same slugs.
+- The front-page card now covers both the London and the Cardiff (Cymru)
+  event, each with its own button: update both each month.
 
 ## 10. Newsletter (Kit)
 
